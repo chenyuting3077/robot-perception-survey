@@ -43,11 +43,11 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-11-26
+最後更新：2026-12-03
 
 ## 目錄
 
-- [本月趨勢（2026-11）](#本月趨勢2026-11)
+- [本月趨勢（2026-12）](#本月趨勢2026-12)
 - [VLN 與導航基礎模型](#vln-與導航基礎模型)
 - [局部導航與規劃（diffusion / world model / 探索）](#局部導航與規劃diffusion--world-model--探索)
 - [移動操作感知（導航銜接、抓取、物件遞交）](#移動操作感知導航銜接抓取物件遞交)
@@ -65,14 +65,11 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - [個人收藏](docs/favorites.md)
 - [封存區](docs/archive.md)
 
-## 本月趨勢（2026-11）
+## 本月趨勢（2026-12）
 
-- 觀察：導航 world model 在 ECCV 2026 成為明顯方向（RAE-NWM、UniWM），開始比較不同表示空間，不再只用 VAE latent。
-- 觀察：feed-forward 模型往「固定記憶體的串流」與「SLAM 前端」發展（OVGGT、FILT3R、UniSim-SLAM），也開始用在 VIO 初始化（FF-VIO-Init）。
-- 觀察：這批補收的 VLN 多半把語言模型當高層決策，再接上幾何或技能層（OpenFrontier、AgentVLN）。
-- 推測：固定記憶體的串流重建可望讓長時間建圖上機；可在 Jetson 上跑長序列、量記憶體與延遲驗證。
-- 觀察：移動操作的瓶頸集中在最後一段抓取：FOUND-IT++ 上機導航到物件 100%，抓取只有 50%，作者歸因於缺主動深度回饋；HoMMI 的消融實驗中，只用腕部或只用頭部相機都大幅掉分（Delivery 15%、5%，完整 85%）。
-- 推測：導航可以用輕量單目地圖，但抓取仍需要腕部或主動深度；可在同一台車上固定抓取模型，比較有無腕部深度的抓取成功率驗證。
+- 觀察：本期 VLN 候選多半把 VGGT 等幾何模型或記憶模組接到語言模型上（ReGeoVLN、CoReMem、RecurNav），和 11 月「語言模型當高層決策、接幾何層」的方向一致；這批大多不在主要名單，未收。
+- 觀察：四足感知運動訓練開始把 world model 當加速手段，而非規劃器（Terrain-Grounded Imagination 把地形查詢交給模擬器幾何，訓練快約 5–6 倍）。
+- 推測：直接法 LIVO 下一步會處理捲簾快門等低成本相機特性（FAST-LIVO-RS）；可在消費級相機上比較有無列時間建模的 ATE 驗證。
 
 ## VLN 與導航基礎模型
 
@@ -145,10 +142,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 2026-11 | [CoFL-S](https://arxiv.org/abs/2607.02222) | Univ. of Tokyo | 預測局部可視扇區上的語言條件 flow field 再 rollout 成連續軌跡，取代離散前進／轉向動作；VLN-CE episode 轉成逐幀子指令監督 | 自建連續時間 Habitat benchmark 各規劃頻率皆勝過基線（作者自報）；零樣本實機閉環 | [GitHub](https://github.com/ut-dragon-lab/CoFL) | CoRL 2026 |
 | 2026-10 | [Action Self-Distillation](https://arxiv.org/abs/2610.17593) · [專案頁](https://asd-nav.github.io) | Princeton | 同一個開源 VLM 當老師與學生：老師看特權軌跡回推目標與推理，學生只用機載觀測學預測軌跡與語言推理，不需人工標註 | 13 個實機任務：室內成功率比最強基線高 30%、多階段任務高 30%、室外 95% | 未公開 | CoRL 2026 |
 | 2026-10 | [AVALON](https://arxiv.org/abs/2610.21586) | HKU | 只需平面圖與地點線索，以人給的分層拓撲記憶做節點驗證式導航，不建全域 SLAM 圖；人與機器人共同更新記憶 | Unitree Go2 實機 12.81 m 任務 46.4 s（5/5），比 DimOS-Go2 少 40.9% 時間 | 未公開 | arXiv |
-| 2026-09 | [AgentVLN](https://arxiv.org/abs/2603.17670) | NUAA | 把 VLM 當大腦、感知與規劃拆成技能庫，3D waypoint 投影回影像當視覺提示，可部署在邊緣平台 |  | [GitHub](https://github.com/Allenxinn/AgentVLN) | ECCV 2026 |
-| 2026-09 | [MM-Nav](https://arxiv.org/abs/2510.03142) · [專案頁](https://pku-epic.github.io/MM-Nav-Web/) | PKU / Galbot | 360° 多視角 VLA，向三個分別擅長抵達、穿窄、閃避的 RL 專家學，依各能力表現動態調訓練比例；有實機實驗 |  | 未公開 | ECCV 2026 |
 
-更早的 10 篇見 [topics/vln.md](topics/vln.md)。
+更早的 12 篇見 [topics/vln.md](topics/vln.md)。
 
 ## 局部導航與規劃（diffusion / world model / 探索）
 
@@ -204,12 +199,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 2026-10 | [RangeNav](https://arxiv.org/abs/2610.29845) · [專案頁](https://rangenav.github.io/) | ETH RSL / NVIDIA | 只用合成資料預訓練 183k 參數的 LiDAR range-image encoder（重建 + 語意分割 + BEV 預測），凍結後給 RL 導航策略 | 模擬 SR 比僅重建基線平均高 32.03 / 23.73 pp（訓練／OOD 環境）；Unitree B2-W 零樣本實機過人群與工地 | 未公開 | arXiv |
 | 2026-10 | [Physical AI for Intralogistics](https://arxiv.org/abs/2610.28432) | Idealworks / NVIDIA | 把 NVIDIA X-Mobility 與 COMPASS 導航策略放進倉儲數位孿生訓練，再用 Cosmos 生成 sim-to-real 變體資料微調，部署在 Jetson AGX Xavier 差速底盤 | 實機四個場景成功率 65.3%（純模擬訓練）→ 91.7%（加 Cosmos 資料），與量產導航堆疊差 8.3 點 | 未公開 | arXiv |
 | 2026-10 | [LiteNWM](https://arxiv.org/abs/2610.12368) | Nanjing Univ. / Imperial / Sony AI | 輕量潛空間 world model，可機上跑 | 實機未見場景 SR 43.3%（NoMaD）→ 83.3% | 未公開 | arXiv |
-| 2026-09 | [ULVN](https://arxiv.org/abs/2608.06833) · [專案頁](https://hren20.github.io/ulvn-website) | Sun Yat-sen / Insta360 Research | 影像目標導航不需時序影片或深度：從無序影像建圖，用圖上信念傳播定位與規劃子目標；有實機部署 |  | [GitHub](https://github.com/hren20/ulvn) | ECCV 2026 |
-| 2026-09 | [A scalar per patch](https://arxiv.org/abs/2606.21216) | NAVER LABS Europe | 大規模實機比較視覺編碼器，發現每個 patch 壓到單一純量仍足以支撐導航，且特徵可對應 affordance | 實體建築 966 個 episode、24 km | 未公開 | ECCV 2026 |
-| 2026-09 | [RAE-NWM](https://arxiv.org/abs/2603.09241) | Tsinghua | 導航 world model 改在稠密 DINOv2 特徵空間做時序預測，不用壓縮後的 VAE latent，保留細部結構 |  | [GitHub](https://github.com/20robo/raenwm) | ECCV 2026 |
-| 2026-09 | [UniWM](https://arxiv.org/abs/2510.08713) | University of Washington | 單一自迴歸骨幹同時做視覺預想與規劃，讓動作選擇直接依據想像結果，並加入記憶 | 導航成功率最高提升 30% | [GitHub](https://github.com/UWMILab/UniWM) | ECCV 2026 |
 
-更早的 1 篇見 [topics/local-nav.md](topics/local-nav.md)。
+更早的 5 篇見 [topics/local-nav.md](topics/local-nav.md)。
 
 ## 移動操作感知（導航銜接、抓取、物件遞交）
 
@@ -239,9 +230,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-10 | [FOUND-IT++](https://arxiv.org/abs/2610.23622) | MIT SPARK / Samsung Research America | 基礎模型驅動的階層場景圖在 Jetson Thor 上機，只用單目未校正 RGB（VGGT-Ω 建圖、SAM 3 分割）跑完找物、抓取與歸位 | 10 次任務：導航到物件 100%（76/76）、抓取 50%（9/18）、放置 94%（17/18）；抓取失敗歸因於缺主動深度回饋與策略過於簡單 | [GitHub](https://github.com/MIT-SPARK/FOUND-IT) | arXiv |
-| 2026-09 | [REAL](https://arxiv.org/abs/2607.13653) | SJTU / Shanghai AI Lab 等 | 移除模擬器的 oracle 感知 API、只留實體可得的場景先驗，加上模擬使用者，訓練會探索與追問的移動操作 agent | 實機 60 episodes 端到端 78.3%；REAL-Bench 互動任務 56.9% | [GitHub](https://github.com/InternRobotics/REAL) | ECCV 2026 |
 
-更早的 3 篇見 [topics/mobile-manip.md](topics/mobile-manip.md)。
+更早的 4 篇見 [topics/mobile-manip.md](topics/mobile-manip.md)。
 
 ## SLAM 與定位
 
@@ -340,6 +330,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS | 在 FAST-LIVO2 上處理捲簾快門：ESIKF 依角／線加速度動態插入複製狀態近似幀內軌跡，每列影像以對應列時間的位姿做直接光度更新與視覺地圖維護 | 自錄捲簾資料集與 GrandTour 4 項任務上比全域快門假設更穩；定位與重建品質接近使用同步全域快門相機的 FAST-LIVO2（作者自報） | [GitHub](https://github.com/hku-mars/FAST-LIVO-RS) | arXiv |
 | 2026-11 | [PadLoc](https://arxiv.org/abs/2611.05172) | HTW Berlin | 免訓練的平面圖定位後端：用主要牆向產生少量位姿候選、以遮罩 NCC 比對自由空間，再用移動位姿高斯混合貝氏濾波，取代稠密 (x,y,θ) 網格，狀態大小不隨軌跡增長 | Bonn LiLocBench 比 UnLoc 的 SR@1m 高 23–32 pp（輪式里程計）；Hilti-Trimble 純相機魚眼 5 條序列中 3 條 online SR@2m 0.90–0.98 | [GitHub](https://github.com/mbookhahn/padloc) | WACV 2027 |
 | 2026-11 | [PROSE](https://arxiv.org/abs/2606.16569) | ETH Zurich / Oxford | 免訓練、純 RGB 的自我視角場景配準：兩段影片各建物件層級 3D 場景圖，提示同一個 VLM 跨掃描配對物件，再以幾何共識求剛體轉換 | Aria Digital Twin、Aria Everyday Activities 配準精度勝過幾何與學習式場景圖基線（作者自報） | 未公開 | CoRL 2026 |
 | 2026-11 | [Leg Odometry Contact Representation](https://arxiv.org/abs/2606.05501) | Embry–Riddle Aeronautical Univ. | 只用關節編碼器與 IMU：自監督去噪自編碼器加潛空間 GMM 給出連續支撐信念，調整 ESKF 的零速量測協方差，不需力感測器或接觸標註 | 模擬與實機地形里程計誤差最低（作者自報）；偽標籤分類準確度高不代表里程計較準 | [GitHub](https://github.com/egirgin/leg-odometry-contact-representation) | CoRL 2026 |
@@ -347,12 +338,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 2026-10 | [FreeLoc](https://arxiv.org/abs/2610.05011) · [專案頁](https://zju3dv.github.io/freeloc/) | Zhejiang Univ. | 不建離線資料庫：線上對平面圖射線查詢取得位姿錨點，以擴散精修成連續位姿，並構建似然接直方圖濾波做序列定位 | 單幀與序列平面圖定位 SOTA 且即時（作者自報）；室內實機 | 未公開 | CoRL 2026 |
 | 2026-10 | [RoMo-GS](https://arxiv.org/abs/2610.24605) · [專案頁](https://romo-gs.github.io) | Seoul National Univ. / RAI Institute | 線上 3DGS 建圖：每個高斯在曝光區間解析積分模擬動態模糊（O(1)），Hessian 剪枝限制高斯數量，聯合優化位姿與速度 | 渲染品質追平離線去模糊 3DGS 且快 15–150 倍；高斯數比線上基線少約 20% | 未公開 | CoRL 2026 |
 | 2026-10 | [Line-Augmented cuVSLAM](https://arxiv.org/abs/2610.20958) | Analog Devices、NVIDIA | 在 NVIDIA cuVSLAM 加線特徵（Plücker 參數化、點線殘差進 Gauss-Newton 位姿解與滑窗 BA），點特徵稀少時自動加重線的權重，針對倉庫等低紋理場景 | RGB-D：TUM Freiburg3 22 條序列 ATE 降 38.5%，Replica 8 條降 30.1% | 未公開 | arXiv |
-| 2026-09 | [UniSim-SLAM](https://arxiv.org/abs/2608.01706) · [專案頁](https://vision3d-lab.github.io/unisim-slam/) | UNIST | 前端兩視角追蹤、後端多視角子地圖優化，以統一的 Sim(3) 約束接合不同視角組合的 feed-forward 預測 | 未校正設定下 TUM RGB-D 軌跡誤差降 38.5%、7-Scenes 降 45.9% | [GitHub](https://github.com/vision3d-lab/UniSim-SLAM) | ECCV 2026 |
-| 2026-09 | [Register Any Point](https://arxiv.org/abs/2512.01850) | Bonn / Stanford / RWTH Aachen | 把點雲配準當條件生成：用流場把雜訊點直接送到配準後的場景，不做對應匹配與位姿圖 |  | [GitHub](https://github.com/PRBonn/RAP) | ECCV 2026 |
-| 2026-09 | [Scal3R](https://arxiv.org/abs/2609.04201) · [專案頁](https://linjohnss.github.io/scal3r/) | NYCU / NVIDIA | 凍結 CUT3R、STream3R 骨幹，只加約 1% 參數的位姿 token 對多個過去關鍵幀並行查相對位姿，再以線上位姿圖與回環融合，長影片不再累積漂移 | KITTI 平均 ATE 比線上基線降 60% 以上；回環示範 ATE 49.8 m → 6.4 m | [GitHub](https://github.com/NVlabs/scal3r) | ECCV 2026 |
-| 2026-09 | [FFVO](https://arxiv.org/abs/2609.13733) | Waymo / UW | feed-forward 位姿解碼器做長距離 VO |  | 未公開 | arXiv |
 
-更早的 6 篇見 [topics/slam.md](topics/slam.md)。
+更早的 10 篇見 [topics/slam.md](topics/slam.md)。
 
 ## 3D 場景重建（feed-forward、SfM、3DGS／NeRF）
 
@@ -450,10 +437,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 2026-11 | [MoGe-4D](https://arxiv.org/abs/2611.32198) · [專案頁](https://microsoft.github.io/MoGe-4D) | USTC / Microsoft Research / UCAS / Tsinghua | feed-forward 以成對的 allocentric、egocentric 動態點圖查詢統一幾何與運動，context encoder 快取全域特徵、輕量 query encoder 解碼稠密點圖 | | 未公開 | arXiv |
 | 2026-11 | [Anchor3R](https://arxiv.org/abs/2606.05035) | UCAS / Horizon Robotics / HKUST | 以當前幀為座標中心預測視窗相對位姿與局部幾何，重疊預測組成相對位姿圖，做線上更新與含回環的運動平均 | 只用 48 幀訓練，可處理超過 10,000 幀串流且 GPU 記憶體有界 | [GitHub](https://github.com/polar-explorer/Anchor3R) | CoRL 2026 |
 | 2026-10 | [ACE-Zero + PGO](https://arxiv.org/abs/2610.35501) · [專案頁](https://eldentse.github.io/visual_localization_pgo_public/) | dConstruct Robotics / NUS | 在 ACE-Zero 上加 pose graph optimization，由預測的 scene coordinate 取相對位姿，並以對極與光流一致性估信心來抑制錯誤修正 |  | 未公開 | CVPR 2026 |
-| 2026-09 | [FILT3R](https://arxiv.org/abs/2603.18493) | KAIST | 串流重建的狀態更新改用 token 空間的 Kalman 式增益，免訓練即可外掛，改善長序列穩定度 |  | [GitHub](https://github.com/jinotter3/FILT3R) | ECCV 2026 |
-| 2026-09 | [OVGGT](https://arxiv.org/abs/2603.05959) · [專案頁](https://vaisr.github.io/OVGGT/) | NTU / NTUST | 壓縮 KV cache 並保護座標關鍵 token，免訓練把串流 VGGT 的記憶體與計算量壓到固定額度 |  | [GitHub](https://github.com/VAISR/OVGGT) | ECCV 2026 |
 
-更早的 5 篇見 [topics/reconstruction.md](topics/reconstruction.md)。
+更早的 7 篇見 [topics/reconstruction.md](topics/reconstruction.md)。
 
 ## 深度估計與 occupancy
 
@@ -505,13 +490,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11 | [OptiGeo](https://arxiv.org/abs/2608.29881) · [專案頁](https://mx-liu6.github.io/OptiGeo-web/) | DiDi / HKU / SUSTech | 把透明、反光區的失敗歸因於真實深度監督的感測器偏差，用乾淨幾何教師與殘差修剪對齊修正，少量透明物渲染資料當乾淨監督 | 30M 參數在透明場景 benchmark 勝過 300M 單目與十億級多視角模型；一般零樣本深度仍具競爭力 | [GitHub](https://github.com/mx-liu6/OptiGeo) | CoRL 2026 |
-| 2026-09 | [ZipDepth](https://arxiv.org/abs/2607.08771) · [專案頁](https://zipdepth.github.io/) | University of Bologna | 可重參數化編解碼器加多領域基礎模型蒸餾，讓輕量單目深度也有 zero-shot 泛化，可上嵌入式裝置 | 6.1M 參數 | [GitHub](https://github.com/fabiotosi92/ZipDepth) | ECCV 2026 |
-| 2026-09 | [WAFT-Stereo](https://arxiv.org/abs/2603.24836) | Princeton | 證明雙目匹配不一定要 cost volume，只用 warping 就能達到領先表現 | ETH3D zero-shot 誤差降 81%；比競品快 1.8–6.7 倍 | [GitHub](https://github.com/princeton-vl/WAFT-Stereo) | ECCV 2026 |
-| 2026-09 | [MetricAnything](https://arxiv.org/abs/2601.22054) · [專案頁](https://metric-anything.github.io/metric-anything-io/) | Li Auto | 隨機遮罩深度圖形成稀疏度量提示，讓模型能從雜訊大、來源不一的 3D 資料學度量深度 |  | [GitHub](https://github.com/metric-anything/metric-anything) | ECCV 2026 |
-| 2026-09 | [MobileOcc](https://arxiv.org/abs/2511.16949) · [專案頁](https://autonomousrobots.nl/paper_websites/mobileocc) | TU Delft | 行人密集環境下給移動機器人用的語意 occupancy 資料集，用 mesh 優化標註可變形的人體佔據 |  | 未公開 | ECCV 2026 |
-| 2026-09 | [Monocular Depth Estimation: Progress and Opportunities](https://arxiv.org/abs/2609.01172) | HKU | 單眼深度綜述 |  | [GitHub](https://github.com/CVMI-Lab/Depth_Survey) | arXiv |
 
-更早的 1 篇見 [topics/perception-3d.md](topics/perception-3d.md)。
+更早的 6 篇見 [topics/perception-3d.md](topics/perception-3d.md)。
 
 ## 語意地圖與場景圖
 
@@ -557,15 +537,11 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11 | [Language as a Sensor](https://arxiv.org/abs/2606.08666) · [專案頁](https://aryan-naveen.github.io/language-as-a-sensor/) | MIT SPARK / MIT CSAIL | 把話語與場景圖情境轉成多峰空間分布（權重表指涉歧義、協方差表位置不確定），當隨機觀測與機載感知融合進信念地圖 | VLA-3D 與實機上唯一校準良好的語言預測器；真實目標機率質量比最強基礎模型基線多約 70% | [GitHub](https://github.com/MIT-SPARK/Language-As-A-Sensor) | CoRL 2026 |
 | 2026-10 | [CoSMO](https://arxiv.org/abs/2610.18321) · [專案頁](https://yangming911.github.io/cosmo-page/) | SJTU / Shanghai Innovation Institute / Fudan | 在 VLM embedding 空間做線上 conformal 校準，詞彙擴增時不需重新縮放分數，輸出具覆蓋保證的語意集合與依類別膨脹的障礙物 | MP3D 語意碰撞比純幾何基線少 61.6%；四足實機長期覆蓋率 90.73%（目標 90%） | [GitHub](https://github.com/Yangming911/CoSMO) | CoRL 2026 |
-| 2026-09 | [Functional-SLAM](https://arxiv.org/abs/2609.07497) | Dalian Univ. of Technology / Tsinghua / ETH Zurich | 把功能場景圖當作線上 SLAM 狀態遞迴維護，並用功能拓撲輔助外觀重複場景的回環 | 比離線建圖快很多且準確度相當；功能拓撲回環提升位姿精度（作者自報） | [GitHub](https://github.com/Hbelief1998/Functional-SLAM-CoRL_2026) | CoRL 2026 |
 | 2026-10 | [OASIS](https://arxiv.org/abs/2610.30589) · [專案頁](https://starry-curry-30.github.io/oasis-project) | Beihang Univ. | 以少量穩定語意錨點節點建立線上地圖，每個節點整合語意描述、視覺特徵與幾何，支援開放詞彙檢索並在場景變動後重新定位被移動的物件 |  | [GitHub](https://github.com/starry-curry-30/OASIS) | ACM MM 2026 |
 | 2026-10 | [AOV-GS](https://arxiv.org/abs/2610.29374) | MIPT / AIRI | 主動 3D Gaussian 建圖：以 SAM 實例的 CLIP 嵌入新穎度重排候選視角，不需人工標註遮罩 | 同樣 SAM-CLIP 下語言場 mIoU 比純幾何探索高 1.3 pp（Replica 34.6%）、1.8 pp（Matterport3D 23.1%） | [GitHub](https://github.com/OptimusFaber/AOV-GS) | AIST 2026 |
 | 2026-10 | [Industrial ReMEmbR](https://arxiv.org/abs/2610.28624) | Idealworks / NVIDIA | 把 ReMEmbR 擴成多機器人共用的時空記憶：機上只上傳嵌入與視覺 token，描述改為查詢時才生成，並把人像遮掉 | NaVQA 首次解析失敗率 20.7% → 13.8%；快取 token 解碼 450 次與原模型輸出一致 | 未公開 | arXiv |
-| 2026-09 | [PUF](https://arxiv.org/abs/2607.07170) | Leibniz Hannover / IIT / Bath | 線上 3D 場景圖不再確定性融合，把節點關聯改成機率似然，不需訓練即可外掛到既有方法 |  | [GitHub](https://github.com/yyyyangyi/PUF) | ECCV 2026 |
-| 2026-09 | [NoPA](https://arxiv.org/abs/2607.00529) · [專案頁](https://qixun1.github.io/projects/nopa/) | NUS | 線上場景圖的物件從單一高斯改為固定數量粒子，保留幾何細節，並在高相似物件間傳播關係 |  | [GitHub](https://github.com/qixun1/nopa) | ECCV 2026 |
-| 2026-09 | [OP3DSG](https://arxiv.org/abs/2606.29786) · [專案頁](https://k2room.github.io/OP3DSG/) | GIST | 開放詞彙場景圖加入物件零件與 affordance 層，並提出 UniGraph3D benchmark；有實際機器人任務驗證 |  | [GitHub](https://github.com/AutoCompSysLab/OP3DSG) | ECCV 2026 |
 
-更早的 1 篇見 [topics/semantic-map.md](topics/semantic-map.md)。
+更早的 5 篇見 [topics/semantic-map.md](topics/semantic-map.md)。
 
 ## 3D 偵測與分割（點雲骨幹、3D 偵測、語意／實例分割）
 
@@ -615,7 +591,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-10 | [F2G-Pose](https://arxiv.org/abs/2610.31623) · [專案頁](https://jrryzh.github.io/F2G-Pose/) | Fudan Univ. / Shanghai Innovation Institute | 凍結 RADIO 基礎特徵抬升到局部點雲，單次 feed-forward 同時預測類別層級位姿、尺寸與補全形狀 | SOPE、ROPE 達 SOTA（作者自報）；位姿推論 28 FPS | [GitHub](https://github.com/jrryzh/F2G-Pose) | NeurIPS 2026 |
-| 2026-09 | [Co-3DGT](https://arxiv.org/abs/2608.19973) | UESTC / SUTD / Hainan | 開放詞彙 3D 偵測在物件發現階段做共同蒸餾，訓練階段用雙重引導降低不準的框與語意的影響 |  | [GitHub](https://github.com/shangboyuan/Co-3DGT) | ECCV 2026 |
+
+更早的 1 篇見 [topics/det3d.md](topics/det3d.md)。
 
 ## 3D 空間理解（3D grounding、空間推理 VLM、3D-LLM）
 
@@ -668,8 +645,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-10 | [ClusterSplat](https://arxiv.org/abs/2610.36462) · [專案頁](https://jaesung8.github.io/clustersplat/) | KAIST | 在 3DGS 中做 3D grounding，不用閾值或 top-ratio 過濾，改以語意叢集選出目標 Gaussian，同時輸出 2D 遮罩與 3D Gaussian 集合 | ScanRefer 3D mIoU 23.33、mAcc@0.25 43.38（作者稱優於 LangSplat、OpenGaussian） | 未公開 | NeurIPS 2026 |
 | 2026-10 | [P³-VLM](https://arxiv.org/abs/2610.28018) · [專案頁](https://p3vlm.insait.ai/) | INSAIT, Sofia Univ. | 指出 3D VLM 依賴 bounding box 造成語意洩漏，改用單一 3D 點當 prompt，三路徑（位置、任務、情境）架構、不需偵測器 | 點提示下 location-grounded captioning 52.1%（作者稱 SOTA）；盲 LLM 在 Nr3D 從 36.4% 降到 18.0% | 未公開 | NeurIPS 2026 |
-| 2026-09 | [Stream3D-VLM](https://arxiv.org/abs/2606.06891) · [專案頁](https://stream3d-vlm.github.io/) | Zhejiang / Tencent Hunyuan / HKUST | 串流影像的線上 3D VLM：用自迴歸方式學何時該回答，並逐步注入對齊時間的幾何先驗 | 資料集超過 100 萬組 QA、29 種任務 | [GitHub](https://github.com/hanxunyu/Stream3D-VLM) | ECCV 2026 |
-| 2026-09 | [OpenGround](https://arxiv.org/abs/2512.23020) · [專案頁](https://why-102.github.io/openground.io/) | Nanjing / China Mobile | 不靠預先定義的物件查找表，以任務鏈規劃並線上感知目標，處理未定義目標與複雜查詢 | OpenTarget 提升 17.6% | [GitHub](https://github.com/why-102/openground) | ECCV 2026 |
+
+更早的 2 篇見 [topics/spatial.md](topics/spatial.md)。
 
 ## 電腦視覺（偵測、分割、視覺基礎模型）
 
@@ -792,13 +769,11 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 2026-11 | [Infinigen-Articulated](https://arxiv.org/abs/2505.10755) | Princeton / McGill / Cisco | 18 類可動物件的程序生成器，含物理參數並可匯出到常見機器人模擬器 | 生成資產可用於可動物件分割、RL 泛化與模仿學習 sim-to-real（作者自報） | [GitHub](https://github.com/princeton-vl/infinigen) | CoRL 2026 |
 | 2026-11 | [Kamino](https://arxiv.org/abs/2603.16536) | Disney Research / NVIDIA | 原生支援運動學閉迴路與異質機體批次模擬的 GPU 剛體求解器，以 ADMM 解非線性互補問題，不近似成運動學樹 | 單 GPU 4,096 個平行環境，訓練含 6 個巢狀閉迴路的雙足行走策略 | [GitHub](https://github.com/newton-physics/newton) | CoRL 2026 |
 | 2026-10 | [GRASE](https://arxiv.org/abs/2610.21498) | 西安交通大學、福州大學、Adobe、西湖大學 | 把影片當持續參照的 agent 流程：渲染結果與影像不符就回頭修正房間結構與物件擺放，而非一次到底 |  | 未公開 | arXiv |
-| 2026-09 | [SPEAR](https://arxiv.org/abs/2607.06701) · [專案頁](https://mikeroberts3000.github.io/papers/spear) | Adobe / Intel Labs / Manycore / NVIDIA | Python 函式庫，可程式化控制任何 Unreal Engine 應用，並提供其他 UE 模擬器沒有的真值影像 | 開放超過 1.4 萬個 UE 函式 | [GitHub](https://github.com/spear-sim/spear) | ECCV 2026 |
-| 2026-09 | [Habitat-GS](https://arxiv.org/abs/2604.12626) · [專案頁](https://zju3dv.github.io/habitat-gs/) | Zhejiang | 擴充 Habitat-Sim，以 3DGS 渲染場景並加入可驅動的高斯人體，用於訓練人感知導航 |  | [GitHub](https://github.com/zju3dv/habitat-gs) | ECCV 2026 |
-| 2026-09 | [ReVeal](https://arxiv.org/abs/2609.23910) | Purdue / Samsung SDS | 考慮重建品質的 real-to-sim VLA 策略評估 |  | 未公開 | arXiv |
 
-更早的 5 篇見 [topics/real2sim.md](topics/real2sim.md)。
+更早的 8 篇見 [topics/real2sim.md](topics/real2sim.md)。
 
 ## 月報
 
+- [2026-12](digests/2026-12.md)
 - [2026-11](digests/2026-11.md)
 - [2026-10](digests/2026-10.md)
