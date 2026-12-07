@@ -12,6 +12,8 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
+| 2026-12 | [DALIO](https://arxiv.org/abs/2611.40511) | HKU MaRS / HIT Shenzhen | 「按需運算」LIO：以退化感知的批次選點模組動態調整使用的點數，搭配自適應多解析度地圖，降低運算量 | | 未公開 | TMech 2026 |
 | 2026-11 | [PadLoc](https://arxiv.org/abs/2611.05172) | HTW Berlin | 免訓練的平面圖定位後端：用主要牆向產生少量位姿候選、以遮罩 NCC 比對自由空間，再用移動位姿高斯混合貝氏濾波，取代稠密 (x,y,θ) 網格，狀態大小不隨軌跡增長 | Bonn LiLocBench 比 UnLoc 的 SR@1m 高 23–32 pp（輪式里程計）；Hilti-Trimble 純相機魚眼 5 條序列中 3 條 online SR@2m 0.90–0.98 | [GitHub](https://github.com/mbookhahn/padloc) | WACV 2027 |
 | 2026-11 | [PROSE](https://arxiv.org/abs/2606.16569) | ETH Zurich / Oxford | 免訓練、純 RGB 的自我視角場景配準：兩段影片各建物件層級 3D 場景圖，提示同一個 VLM 跨掃描配對物件，再以幾何共識求剛體轉換 | Aria Digital Twin、Aria Everyday Activities 配準精度勝過幾何與學習式場景圖基線（作者自報） | 未公開 | CoRL 2026 |
 | 2026-11 | [Leg Odometry Contact Representation](https://arxiv.org/abs/2606.05501) | Embry–Riddle Aeronautical Univ. | 只用關節編碼器與 IMU：自監督去噪自編碼器加潛空間 GMM 給出連續支撐信念，調整 ESKF 的零速量測協方差，不需力感測器或接觸標註 | 模擬與實機地形里程計誤差最低（作者自報）；偽標籤分類準確度高不代表里程計較準 | [GitHub](https://github.com/egirgin/leg-odometry-contact-representation) | CoRL 2026 |
