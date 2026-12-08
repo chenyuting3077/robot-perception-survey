@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-07
+最後更新：2026-12-08
 
 ## 目錄
 
@@ -758,6 +758,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 主流 | 引用、HF、基準 | 2025 | [InternScenes](https://arxiv.org/abs/2509.10813) · [專案頁](https://marjordcpz.github.io/InternScenes.github.io/) | Shanghai AI Lab / SJTU / Beihang 等 | 含真實佈局與小物件的大規模可模擬室內場景 | NeurIPS 2025 | 33 | [278](https://github.com/InternRobotics/InternScenes) |
 | 主流 | 引用、推薦 | 2025 | [GaussGym](https://arxiv.org/abs/2510.15352) · [專案頁](https://escontrela.me/gauss_gym/) | UC Berkeley / ETH / Amazon FAR | 3DGS 嵌入 IsaacGym 向量化渲染，從像素學運動 | arXiv | 38 | 未公開 |
 | 新興 | 推薦 | 2026 | [GATOR](https://arxiv.org/abs/2610.11215) · [專案頁](https://research.nvidia.com/labs/lpr/gator/) | NVIDIA / Simon Fraser | 從雜亂場景的隨手拍照片生成完整物件與場景相對位姿，再由 agent 在 Blender 編輯網格、只保留與原圖相符的修改，免重訓生成器 | NVIDIA Research、arXiv | 1 | 未公開 |
+| 新興 | 推薦 | 2026 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) · [專案頁](https://real2worlds2real.github.io) | UC Berkeley / NVIDIA / UIUC / CMU | agent 呼叫工具建構數位分身並擴成多樣的數位表親，再接著做資料生成與策略訓練，並把驗證過的流程蒸餾成可重用技能 | arXiv | 0 | [0](https://github.com/real2worlds2real/real2worlds2real) |
 
 ### 最新論文
 
