@@ -393,3 +393,4 @@ mobile-manip,2401.12202,OK-Robot,NYU / AI at Meta,RSS 2024,ok-robot/ok-robot,htt
 mobile-manip,2403.08605,MoMa-LLM,Freiburg / Toyota Motor Europe,RA-L 2024,robot-learning-freiburg/MoMa-LLM,http://moma-llm.cs.uni-freiburg.de,,,,邊探索邊更新開放詞彙場景圖，LLM 在物件中心動作空間上規劃，可開門開櫃做互動式找物,
 mobile-manip,2602.16356,MoMa-SG,Freiburg / ETH / Bonn,CoRL 2026,robot-learning-freiburg/MoMa-SG,https://momasg.cs.uni-freiburg.de,,機構,,從 RGB-D 互動序列一次估出轉動與滑動關節，建語意加運動學場景圖；HSR 與 Spot 開關物件成功率皆超過 80%，失敗多為夾取,
 mobile-manip,2512.16909,MomaGraph,UC Berkeley / Maryland / Toronto,ICLR 2026,HybridRobotics/MomaGraph,https://HybridRobotics.github.io/MomaGraph/,,獲獎,oral,把空間、功能關係與零件層統一進依任務生成的場景圖；benchmark 準確率 71.6%，實機多步任務整體 70%,
+real2sim,2611.31098,Real2Worlds2Real,UC Berkeley / NVIDIA / UIUC / CMU,arXiv,real2worlds2real/real2worlds2real,https://real2worlds2real.github.io,,推薦,,agent 呼叫工具建構數位分身並擴成多樣的數位表親，再接著做資料生成與策略訓練，並把驗證過的流程蒸餾成可重用技能,
