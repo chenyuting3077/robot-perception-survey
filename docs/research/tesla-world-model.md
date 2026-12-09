@@ -10,7 +10,7 @@ Tesla 幾乎不發論文，所以本文的「一手」定義為：Tesla 官網�
 - **[摘錄]**：頁面本身我打不開（X 一律回 HTTP 402/403），文字是搜尋工具回傳的該頁摘錄或引文，措辭可能有出入，引用時請回原貼文核對。這類來源的內容仍屬一手（作者本人），但我沒有親眼讀過全文。
 - **[第三方逐字稿]**：影片內容只能透過第三方逐字稿取得；附影片原始連結與時間點（能找到的話）。
 - **[線索]**：二手報導，只用來找方向，結論不依賴它。
-- **[瀏覽器核對]**：2026-12-09 由主 session 用使用者的 Chrome 直接讀 X 貼文全文，或 YouTube 影片頁的官方「轉錄稿」（YouTube 自動字幕，可能有誤聽，時間點為影片時間）。效力等同 [直讀]。
+- **[瀏覽器核對]**：核對方式：以瀏覽器讀 X 原文與 YouTube 影片頁的官方「轉錄稿」（2026-12-09；轉錄稿是 YouTube 自動字幕，可能有誤聽，時間點為影片時間）。效力等同 [直讀]。
 
 核對範圍（2026-12-09）：Elluswamy 2025-10-24 長文全文與三則相關貼文、Kovac 2025-05-21、Musk 2025-08-05 回覆原串、Musk 2026-11-22 兩則、CVPR 2023 WAD keynote、ScaledML 2026 keynote、CVPR 2026 WDFM-EAI keynote 的 YouTube 轉錄稿。以下凡已核對的段落都改標 [瀏覽器核對]；仍標 [摘錄] 的是沒核對到的。ICCV 2025 的完整演講影片是 X 原生影片（畫面標題「Building an Autonomous Future」），沒有逐字稿，未核對。
 
@@ -158,7 +158,7 @@ MeanFlow 的出處（開源對應）：論文 https://arxiv.org/abs/2505.13447�
 
 **同一套世界模擬器**
 - Elluswamy 長文 [瀏覽器核對]：「The same video generation models also work for Optimus robots navigating the Tesla gigafactory.」附 Optimus 在工廠走動的模擬影片，以及「Different Optimus actions are accurately reflected in the world sim」。
-- 2023 Q&A（[第三方逐字稿] 24:57）：人形機器人「the same should apply」。
+- 2023 Q&A（[第三方逐字稿]，未逐句核對，24:57）：人形機器人「the same should apply」。
 - ScaledML 2026（21:48–22:50）與 CVPR 2026（23:40–24:09）[瀏覽器核對]：同一影片生成網路能生成 Optimus 走動的室內工廠場景，可用直走、左轉、右轉控制；也示範開抽屜、拿物品；用途是驗證軟體與閉合 RL 迴圈。
 - Optimus 版模擬器的輸入（幾路相機）、解析度、是否已實際用於 Optimus RL：一手沒有。
 
@@ -225,13 +225,13 @@ Q2 2026 的 update letter 沒有查；各季通話的 Tesla 官方 webcast 影�
 | 從人類第一人稱影片學習（Optimus） | **EgoMimic**：用 Aria 眼鏡第一人稱影片 + 3D 手部追蹤與機器人示範共訓；摘要稱多一小時人類手部資料勝過多一小時機器人資料 | https://arxiv.org/abs/2410.24221 [直讀摘要頁；程式碼未確認] | 臂式操作，非全身人形步行；第三人稱隨機網路影片轉移開源沒有成熟方案 |
 | 用影片世界模型生成合成機器人資料 | **DreamGen / GR00T-Dreams**：影片世界模型產生「neural trajectories」，以逆動力學或 latent action 補動作；人形機器人在只有單一任務遙操作資料下做出 22 個新行為 | https://arxiv.org/abs/2505.12705 [直讀]；repo https://github.com/NVIDIA/GR00T-Dreams（Apache-2.0，634 stars，最後 push 2025-10-24） | 屬 NVIDIA 產品線，與 Tesla 做法不同，但最接近「世界模型當機器人資料來源」 |
 | 室內走廊導航 world model（Optimus 走廠區） | NWM、ReL-NWM、LiteNWM 等（NAV 第 2、4 節） | 見 NAV | Tesla 版本的規格未公開，無法對照 |
-| 單一端到端網路含中間可讀 token | LAW、SSR、Epona 等（DRV 第 2 節） | 見 DRV | 中間 token 的細節（長文轉述）我沒有一手逐字 |
+| 單一端到端網路含中間可讀 token | LAW、SSR、Epona 等（DRV 第 2 節） | 見 DRV | 長文（第 2 個挑戰「可解釋性」）說端到端模型可輸出可解讀的中間 token，以 Generative Gaussian Splatting 與影片為根據的自然語言推理為例，推理的小版本已在 FSD v14.x 上跑（第 5 節第 5 項）[瀏覽器核對]；長文沒給這些 token 的架構細節，無法與開源方案逐項比 |
 
 **開源界沒有對應物（或我查不到）的能力**：(1) fleet 規模（每天約 500 年駕駛）資料訓練的 8 路高解析長時域世界模型；(2) 與策略聯合 RL 的像素級閉環；(3) 與端到端模型聯合訓練的 generative Gaussian splatting；(4) 車上即時生成並共用感知編碼器特徵；(5) 對真實失敗片段做反事實重播的標準化工具。
 
 ## 13. 對 AMR 的啟示（全節為推測）
 
-前提：數台機器人、室內外、1 至 4 台 RealSense 加前後 2D LiDAR、Jetson Thor、ROS 2 Nav2。Jetson Thor 的算力與記憶體規格本次沒有查證，下列「搬得動」都需要實測。
+前提：數台機器人、室內外、1 至 4 台 RealSense 加前後 2D LiDAR、Jetson Thor、ROS 2 Nav2。Jetson Thor 的官方算力與記憶體數字見 [world-models-for-amr-navigation.md](world-models-for-amr-navigation.md) 第 4 節；world model 在 Thor 上沒有一手實測，下列「搬得動」都需要實測。
 
 **可借用**
 1. **用 world model 當閉環評估與失敗重播工具，而不是即時規劃器**（推測）。Tesla 的核心使用情境是離線評估與資料生成，不要求上車即時。AMR 可在工作站 GPU 上離線跑，輸入實際 bag 的起始影格與歷史動作，比較不同 Nav2 參數或策略的反事實結果。驗證：選 10 段已知失敗（卡角落、玻璃、人群），用 NWM 類或 Cosmos 類模型重播，看生成的結果是否與實際失敗一致、換參數後的預測是否合理；一致率低就放棄。

@@ -1,7 +1,7 @@
 # C-RADIO 在 AMR 上除了 scene graph 之外還能怎麼用
 
 調查日期：2026-12-09。只採一手來源（論文、官方 repo／README、HF／NGC model card、原始碼）；二手整理只用來找線索。推測會標「推測」並寫驗證方式。
-模型基本資料、授權、文字對齊、dense 特徵、速度、載入方式已在 AMR repo 的 `docs/research/c-radio.md`（origin/main）寫過，本文只引用不重做。
+模型基本資料、授權、文字對齊、dense 特徵、速度、載入方式已在 AMR repo 的 `amr-g7-plus-thor@a03814e:docs/research/c-radio.md` 寫過（下文簡稱 `c-radio.md`），本文只引用不重做。
 
 縮寫：`R` = https://github.com/NVlabs/RADIO；`TR` = C-RADIOv4 Tech Report https://arxiv.org/abs/2601.17237；`RF` = RayFronts https://arxiv.org/abs/2504.06994；`RS` = RADSeg https://arxiv.org/abs/2511.19704；`WO` = WildOS／ExploRFM https://arxiv.org/abs/2602.19308；`TS` = TravSUITE https://arxiv.org/abs/2610.32130。
 
@@ -14,7 +14,7 @@
 ## 1. 先講結論
 
 - 能查到「RADIO 當機器人視覺特徵」的一手證據只有三條線：開放詞彙 3D 語意地圖（RayFronts、RADSeg）、可通行性＋視覺 frontier（WildOS／ExploRFM，實機 Jetson Orin）、TravSUITE 的 3D 特徵體素地圖（實機 ATV）。
-- 沒找到：RADIO 當學習式導航策略（NoMaD／ViNT 類）、world model、VLA 的視覺編碼器；沒找到 Isaac／GR00T／Cosmos 用 RADIO 的一手說明（見第 8 節）。
+- 沒找到：RADIO 當學習式導航策略（NoMaD／ViNT 類）、world model、VLA 的視覺編碼器；GR00T／Cosmos 用 RADIO 的一手說明沒找到；Isaac 這邊，nvblox 函式庫的 nvblox_torch 有官方 RADIO 特徵層（`RadioFeatureExtractor`、`FeatureLayer`，見 [nvblox-for-amr.md](nvblox-for-amr.md) §3.7，出處 https://github.com/nvidia-isaac/nvblox `docs/pages/torch_examples_deep_features.rst`），但 Isaac ROS 的 ROS 層沒有特徵整合（見第 8 節）。
 - NVIDIA 自家把 RADIO 當 VLM 視覺編碼器：Nemotron Nano V2 VL 用 CRadioV2-H（HF card）；`R` README 寫 Llama Nemotron Nano VL 8B 用 C-RADIOv2-VLM。這是語言模型用途，不是機器人用途。
 - 同一份 forward 多頭共用，目前有實機證據的只有「分割＋查詢特徵＋可通行性＋frontier」這組（WO）；其他用途（地點辨識、換景偵測、ReID、策略編碼器）對 RADIO 都沒有證據，只能類比 DINOv2／SigLIP2。
 
@@ -45,33 +45,33 @@
 
 ## 4. 主要段落：C-RADIO 的 encoder feature 還能怎麼用（這台 AMR）
 
-前提：C-RADIOv4 一次 forward 產生 backbone 的 summary（一個向量）與 dense patch token（每 16 px 一個），再由 adaptor 頭轉成 `siglip2-g`（語言對齊）、`dino_v3`（外觀／幾何）、`sam3` 三種特徵（頭定義見 `c-radio.md` 第 3 節）。下表「Thor 額外成本」除另有說明外，都是推測：共用同一次 forward，故 backbone 成本為零，額外成本只剩頭與下游計算。已知的實測成本是 scene graph 現有路徑：分割約 65 ms、特徵約 2 ms（`docs/SCENE_GRAPH.md` 設計取捨表）；同文件「實測」一節另有一組分割 35 ms、特徵 28 ms 的數字，兩處不一致，見第 8 節。
+前提：C-RADIOv4 一次 forward 產生 backbone 的 summary（一個向量）與 dense patch token（每 16 px 一個），再由 adaptor 頭轉成 `siglip2-g`（語言對齊）、`dino_v3`（外觀／幾何）、`sam3` 三種特徵（頭定義見 `c-radio.md` 第 3 節）。下表「Thor 額外成本」除另有說明外，都是推測：共用同一次 forward，故 backbone 成本為零，額外成本只剩頭與下游計算。已知的實測成本是 scene graph 現有路徑：分割約 65 ms、特徵約 2 ms（`amr-g7-plus-thor@a03814e:docs/SCENE_GRAPH.md` 設計取捨表）；同文件「實測」一節另有一組分割 35 ms、特徵 28 ms 的數字，兩處不一致，見第 8 節。
 
 | # | 用途 | 用哪個特徵 | 額外 head／模型 | 主要證據（標記） | Thor 額外成本 | 推測與驗證 |
 |---|---|---|---|---|---|---|
 | 1 | 地點辨識／重定位候選／迴圈偵測（補 NDT 失效時的全域重定位） | summary（siglip2-g 或 dino_v3 頭，或 backbone）做全域向量；或 patch token 做 AnyLoc 式 VLAD | 向量庫＋（可選）VLAD 詞彙表；幾何驗證（NDT／ICP） | AnyLoc（https://arxiv.org/abs/2308.00688）：DINOv2 ViT-G/14 第 31 層 value 特徵＋無監督 VLAD，跨結構化與非結構化場景，勝 CLIP-CLS 平均；DL-VINS-Factory 用 DINOv2 ViT-S/14＋VLAD 做 keyframe 迴圈（C）；C-RADIOv4-H-AV card 把 siglip2-g 頭微調成圖像檢索（B，自駕資料，沒測地點辨識）。RADIO 本身沒有 VPR 論文 | 推測：幾乎零（summary 免費；patch 池化是小矩陣運算） | 推測：dino_v3 頭的 patch 特徵做 VLAD 可達 AnyLoc 等級，但沒有人量過。驗證：用既有 bag 的 keyframe，對同一棟樓不同日期的路線，比 summary、GeM、VLAD 的 recall@1／5，與 NDT 發散時的救回率；對照 AnyLoc 的 DINOv2 基線 |
 | 2 | ReMEmbR 檢索向量 | summary 或 mask 內平均的 siglip2-g 特徵（與文字同空間） | 向量庫欄位；文字查詢走 `siglip2-g` 文字塔 | ReMEmbR（https://arxiv.org/abs/2409.13682）：VILA 對影片段落生成文字描述，用 mxbai-embed-large-v1 做文字向量，連同位置與時間進向量資料庫，LLM 代理有文字、位置、時間三種檢索工具；論文沒有存影像向量（C，是對照用的現況，不是 RADIO 證據） | 推測：影像向量免費；跟 VLM 描述並存 | 推測：同時存 siglip2-g 影像向量，可讓「找紅色滅火器」直接做圖文檢索，補 VLM 描述漏掉的物體。驗證：同一份 bag 與 NaVQA 風格問答，比「只用描述文字」vs「描述＋影像向量」的召回；注意 siglip2-g 是 1536 維、現行 SigLIP2 so400m 是 1152 維，向量庫要分欄 |
 | 3 | 可通行性／語意 costmap（地毯、斜坡、電線、玻璃） | dense patch（backbone 或 dino_v3 頭）；語意類別可用 siglip2-g patch 對文字 | 小 head（ExploRFM 做法：凍結特徵＋BCE head）；影像到地面的投影（深度＋TF） | WO：凍結 RADIO＋小 head 預測可通行性，Jetson AGX Orin 1.4 Hz、540×960，實機 Spot（A）；TS：PCA 32 維特徵進體素＋自監督，實機 ATV（A）。注意 WO 沒有把視覺可通行性當 costmap，只用 >0.9 的像素做影像空間路徑可達性判斷，作者寫視覺輸出「缺乏導航圖的幾何一致性與安全保證」 | 推測：head 很小；主要成本是 backbone，若與 scene graph 共用則接近零 | 推測：地毯、斜坡可由 head 學到；玻璃與細電線在 16 px patch 下難（沒有一手證據）。驗證：影子模式，不進 Nav2：用 nvblox／LiDAR／輪速自監督標籤訓練 head，與 nvblox costmap 逐格比對，統計「視覺說不可走、nvblox 說可走」與反向的差異，並挑玻璃門、電線的 bag 片段人工看 |
-| 4 | 場景變化偵測：scene graph「物體消失」（#112） | 同一位置前後兩次的 dino_v3 或 backbone patch 特徵差異 | 位姿對齊（NDT）＋把舊視角特徵投到新視角（深度）；或 patch 級 cosine 差 | 「Robust Scene Change Detection Using Visual Foundation Models and Cross-Attention」（https://arxiv.org/abs/2409.16850）：凍結 DINOv2＋cross-attention 偵測視角不同的變化（C）。RADIO 沒有證據。#112 現況：TSDF 投票只抓到 1/9 的搬走物體（issue 內文，AMR repo） | 推測：低；與 TSDF 方法並行 | 推測：特徵差異可補 TSDF 在「舊位置讀不到空」的盲點，但視角差與光照變化會造成誤報。驗證：用 #112 提到的 B1 run（`datasets/s106/b1/keyframes.pkl`）的 9 個搬走物體，量特徵差分 recall／誤報，與現行 TSDF 方法並排 |
+| 4 | 場景變化偵測：scene graph「物體消失」（#112） | 同一位置前後兩次的 dino_v3 或 backbone patch 特徵差異 | 位姿對齊（NDT）＋把舊視角特徵投到新視角（深度）；或 patch 級 cosine 差 | 「Robust Scene Change Detection Using Visual Foundation Models and Cross-Attention」（https://arxiv.org/abs/2409.16850）：凍結 DINOv2＋cross-attention 偵測視角不同的變化（C）。RADIO 沒有證據。#112 現況：TSDF 投票只抓到 1/9 的搬走物體（amr-g7-plus-thor #112，B1 run） | 推測：低；與 TSDF 方法並行 | 推測：特徵差異可補 TSDF 在「舊位置讀不到空」的盲點，但視角差與光照變化會造成誤報。驗證：用 #112 提到的 B1 run（`datasets/s106/b1/keyframes.pkl`）的 9 個搬走物體，量特徵差分 recall／誤報，與現行 TSDF 方法並排 |
 | 5 | 人員重識別（人跟隨 #32：旁人走入不改追對象） | 人框內的 dino_v3 或 siglip2-g 特徵（summary 或 mask 池化） | 2D 追蹤器＋深度；多半仍需要 ReID 專用模型 | 「Person Re-ID in 2025」（https://arxiv.org/abs/2601.20598）：9 個資料集、zero-shot 凍結特徵 mAP：DINOv2 0.3～4.7（作者說不足以辨識身分）、SigLIP2 約 1.3～15.3（較穩定）、CLIP 0.1～2.7；CLIP-ReID 等監督／混合方法最強，但跨域差（C，沒有 RADIO）。論文文字與表格有數字衝突，見第 8 節 | 推測：低（人框池化） | 推測：凍結 RADIO 特徵單獨不夠當 ReID；較合理是「追蹤器＋深度連續性」為主、外觀特徵只當輔助打分。驗證：錄「目標與旁人交錯」的 bag，量換人率；比 dino_v3、siglip2-g 特徵 vs 專用 ReID 模型當輔助的差別 |
 | 6 | 學習式導航策略／world model 的視覺編碼器 | backbone dense patch（或 summary）當 token | 重新訓練策略；對 NoMaD 還要改 goal encoder | NoMaD 原碼（https://github.com/robodhruv/visualnav-transformer `nomad_vint.py`）：obs encoder 與 goal encoder 都是 `efficientnet-b0`，編碼維度 512，goal encoder 輸入是 obs＋goal 疊成 6 通道；NWM（https://arxiv.org/abs/2412.03572）用 Stable Diffusion VAE tokenizer 的潛在空間做生成。RADIO、DINOv2 當這兩者編碼器：查不到一手證據（D） | 推測：若共用 forward，編碼器成本近零，但 token 數遠多於 EfficientNet 的單一向量，策略端算力上升 | 推測：換成凍結 RADIO 特徵可能提升跨環境泛化，但沒有證據；且 NoMaD 的 6 通道 goal encoder 不能直接換，要重訓；NWM 的 VAE 潛在空間要能還原像素，RADIO 特徵不能直接取代，只可能當輔助目標或特徵空間預測（沒有證據）。驗證：用我們收的資料，凍結 RADIO（或其池化後 summary）做離線行為複製：比 EfficientNet-b0 的動作預測誤差與影子模式下與 Nav2 的偏差 |
-| 7 | 在 nvblox 上做 3D 特徵／語意地圖（RayFronts 式） | siglip2-g（經 NACLIP 式修改）或 dino_v3 patch，PCA 降維 | 體素特徵層（與 nvblox TSDF 對齊）；可能需要把 NACLIP 注意力改在最後一層 | RF（B／有限實機）：Orin AGX 8.84 Hz、224×224、30 cm 體素、PCA 100；MIT，有 Jetson Dockerfile；TS（A）：PCA 32 維體素；RS 只量 3D 評測。這些都用 v2.5／v3，v4 沒人量 | 推測：Thor 上 backbone 共用；體素融合另算，RF 自述記憶體高 | 推測：直接用 scene graph 同一次 forward 的 patch 特徵，投影到 nvblox 的深度格子，再 PCA 存到我們自己的 5 cm 格或粗體素。驗證：離線重播 bag，把 siglip2-g patch 對查詢文字的 cosine 投到格子，與 scene graph 的 GT 框比對命中率；先跑 RayFronts 的 `realtime_orinagx` 設定當基線 |
+| 7 | 在 nvblox 上做 3D 特徵／語意地圖（RayFronts 式） | siglip2-g（經 NACLIP 式修改）或 dino_v3 patch，PCA 降維 | 體素特徵層（與 nvblox TSDF 對齊）；可能需要把 NACLIP 注意力改在最後一層 | RF（B／有限實機）：Orin AGX 8.84 Hz、224×224、30 cm 體素、PCA 100；MIT，有 Jetson Dockerfile；TS（A）：PCA 32 維體素；RS 只量 3D 評測。這些都用 v2.5／v3，v4 沒人量 | 推測：Thor 上 backbone 共用；體素融合另算，RF 自述記憶體高 | 推測：直接用 scene graph 同一次 forward 的 patch 特徵，投影到 nvblox 的深度格子，再 PCA 存到我們自己的 5 cm 格或粗體素。驗證：離線重播 bag，把 siglip2-g patch 對查詢文字的 cosine 投到格子，與 scene graph 的 GT 框比對命中率；先跑 RayFronts 的 `realtime_orinagx` 設定當基線。官方路線：nvblox_torch 已有 RADIO 特徵層（`RadioFeatureExtractor`＋`Mapper.add_feature_frame`，特徵存 `FeatureLayer`），但官方範例要 >10 GB GPU，且 ROS 層沒有特徵整合，見 [nvblox-for-amr.md](nvblox-for-amr.md) §3.7 |
 | 8 | Keyframe 挑選（取代「轉太快跳過」的規則） | summary 與上一個 keyframe 的距離 | 無 | 沒有 RADIO 的一手證據（D）；「語意新穎度」做法需另找 | 推測：近零 | 推測：summary 與最近 N 張的最大 cosine 低於門檻才收，可減少重複 keyframe。驗證：同一路線以舊規則與新規則收 keyframe，比 scene graph 最終 GT 命中與總 keyframe 數 |
 | 9 | 異常／障礙物偵測（不在已知地圖上的東西） | dino_v3 patch 特徵與記憶庫的最近鄰距離 | 正常場景特徵庫 | AnomalyDINO（https://arxiv.org/abs/2405.14529，WACV 2025）：DINOv2 patch 最近鄰，免訓練，MVTec-AD 單樣本 AUROC 96.6%（C；工業檢測，不是移動機器人）。RADIO 沒有證據 | 推測：最近鄰搜尋成本隨庫大小增加 | 推測：只能當輔助，不能取代 LiDAR 避障。驗證：在固定路線上收「正常」特徵庫，再放入未見過的物體，量偵測率與誤報 |
 | 10 | 視覺 frontier／語意導航目標（搜尋「那邊可能有 X」） | siglip2-g patch 對文字 cosine＋可通行性 head | frontier head（WO 已開源 `frontier_head.ckpt`） | WO（A）：Spot 野外與市區實測；但資料為戶外 off-road，室內未驗證 | 推測：head 小；若可通行性 head 已有即共用 | 推測：與 ReMEmbR 的「走去找」互補。驗證：先用 WO 的 checkpoint 在我們的室內 bag 影像上跑，目視看 frontier 與可通行性輸出品質 |
 
-### 4.1 一次 forward 共用（需求第 3 項第一點）
+### 4.1 一次 forward 共用
 
 - 現況：scene graph 已用一次 forward 取分割詞表、siglip2-g 查詢特徵、dino_v3 外觀特徵（`docs/SCENE_GRAPH.md`）。WO 的做法也是一次 backbone 同時給可通行性、frontier、物體相似度三個輸出（A，Jetson Orin 1.4 Hz，540×960）。
 - 推測：把同一份 dense token 與 summary 存成 feature cache（例如記憶體中環形緩衝），讓可通行性 head、地點辨識、ReMEmbR、策略編碼器各自取用，省 GPU。要注意的是各用途要的解析度、更新頻率不同（scene graph 只在 keyframe 跑，可通行性與導航策略要連續跑），所以「共用」實際上受限於最高頻的那個用途。驗證：在 Thor 上量三種負載組合（只 scene graph／加可通行性 head 連續跑／再加 vLLM 與 nvblox 同時）下 backbone 延遲與 GPU 使用率，確認 vLLM Qwen 35B 與 nvblox 同跑時的相互干擾。
 
-### 4.2 SAM3 頭與深度的用途（需求第 3 項最後一點）
+### 4.2 SAM3 頭與深度的用途
 
 - `sam3` 頭是 teacher 頭，用途是替換 SAM3 的 vision encoder，decoder 仍是 SAM3（`TR` §3）；`TR` 寫 SAM3 teacher 本身在他們選的基準上沒有進步，納入是為了能替換 backbone。Table 5 顯示換上 C-RADIOv4 後 SA-Co/Gold 平均 cgF1 掉到 40.3～44.7（SAM3 54.1）。
 - 對我們：若要做 SAM3 式「文字提示的實例分割」，可以用 sam3-radio 讓 backbone 與 scene graph 共用；但需要跑 SAM3 decoder 與相關模型（額外算力），且現行詞表分割已夠用。這項屬推測，沒有人在機器人上用過。驗證：先量 sam3-radio 在 Thor 上的總延遲與記憶體，再比對同一批 keyframe 上與現行詞表分割的物體 IoU。
 - 深度：`TR` 只報 Probe3d 的 Depth 探針（線性探針；H 85.55、SO400M 85.29，指標定義我沒對到，見第 8 節）。沒有一手來源說 RADIO 可直接輸出公制深度或比 RealSense／nvblox 深度更好。我們已有 RealSense 深度，這項優先度低（推測）。
 
-## 5. 對這台 AMR 的其他候選（需求第 3 項）
+## 5. 對這台 AMR 的其他候選
 
 - 可通行性或語意 costmap 進 Nav2：見第 4 節 #3。一手證據（WO）顯示視覺可通行性被用在「影像空間可達性＋frontier 打分」，沒有直接進 local costmap；作者自己指出視覺輸出缺乏幾何安全保證。推測：先做影子模式，把視覺可通行性當 costmap 之外的一個旁路層，不進 Nav2 控制；等比對數字夠好再評估是否當 nvblox costmap 的附加 layer。
 - 學習式導航策略編碼器：見第 4 節 #6。NoMaD／ViNT 原碼用 EfficientNet-b0；RADIO 作為該類策略的編碼器沒有證據。
@@ -113,7 +113,7 @@
 查不到：
 - RADIO（任何版本）當策略或導航模型（NoMaD／ViNT／NWM／VLA）視覺編碼器的論文：arXiv 搜尋無結果。
 - DINOv2 取代 EfficientNet 於 NoMaD／ViNT 的對照實驗：沒找到。ViNT 使用 EfficientNet 這點我只有二手來源（RVN-Bench https://arxiv.org/pdf/2603.03953 的敘述）；NoMaD 的 EfficientNet-b0 我讀到原始碼確認。
-- NVIDIA Isaac ROS、GR00T、Cosmos 使用 RADIO：`R` README 明列沒有提到；GR00T N1.6 頁面寫 base VLM 是內部 Cosmos-2B VLM 變體，沒寫 RADIO。沒有查到反證，也沒有證據（我沒讀 Isaac ROS 套件清單，僅 README 與搜尋）。
+- GR00T、Cosmos 使用 RADIO：`R` README 明列沒有提到；GR00T N1.6 頁面寫 base VLM 是內部 Cosmos-2B VLM 變體，沒寫 RADIO。沒有查到反證，也沒有證據。Isaac 這邊不是查不到：nvblox_torch 有官方 RADIO 特徵層（`RadioFeatureExtractor`、`FeatureLayer`，範例用 AM-RADIO、>10 GB GPU），Isaac ROS nvblox 的 ROS 層沒有特徵整合，見 [nvblox-for-amr.md](nvblox-for-amr.md) §3.7（出處 https://github.com/nvidia-isaac/nvblox `release-notes.md` v0.0.8、`docs/pages/torch_examples_deep_features.rst`）。其他 Isaac ROS 套件我沒逐一讀。
 - C-RADIOv4 在 Jetson／Thor 的實測延遲；v4 的開放詞彙分割或 patch 對文字的驗證（沿用 `c-radio.md`）。
 - 單一 RADIO 在地點辨識、換景偵測、ReID、keyframe 挑選、異常偵測的任何論文。
 - RayFronts 與 TravSUITE 的細節：TS 沒寫輸入解析度與授權；RF 沒有逐元件延遲。

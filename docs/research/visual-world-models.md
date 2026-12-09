@@ -127,25 +127,13 @@
 
 ## 9. 對 AMR / VLN 最可能用得上的 5 個
 
-以下理由的「事實」部分只根據論文與 repo；標「推測」者是我的判斷，未驗證。
+以下理由的「事實」部分只根據論文與 repo；標「推測」者是我的判斷，未驗證。對這台 AMR 的詳細評估（Jetson 可行性、接 Nav2 的位置、功能排序）見 [world-models-for-amr-navigation.md](world-models-for-amr-navigation.md) 與 [amr-world-model-features.md](amr-world-model-features.md)。
 
-1. **NWM（連同 RAE-NWM、MWM 這條線）**
-   - 事實：唯一在論文中把 world model 當 MPC 規劃器，並與 NoMaD / GNM 在 RECON 比較的開源導航 world model（ATE 1.13 對 1.93 與 1.87）。輸入是過去觀測 + 導航動作（平面位移與轉角），資料為 egocentric 人與機器人影片。RAE-NWM 的 repo 沿用 NoMaD 的資料處理流程，MWM 的 LoRA 以 NWM 權重為基底（兩者 README）。
-   - 限制：NWM 程式碼與權重為 CC BY-NC 4.0（僅限非商用）；README 規劃範例用 8 GPU 取樣 120 條軌跡。
-   - 推測：這個規劃成本不適合直接上 AMR 機載即時閉環，較適合離線評估或排序候選軌跡；MWM 的少步蒸餾（摘要）是針對這點，但未驗證。
-2. **V-JEPA 2 / V-JEPA 2-AC**
-   - 事實：MIT 授權、含權重；AC 版 300M，只用不到 62 小時無標註 Droid 影片後訓練，就能零樣本在 Franka 上以影像目標規劃；論文報告每個動作 16 秒，比 Cosmos baseline 的 4 分鐘快。
-   - 推測：對移動操作的抓取子任務有參考價值（影像目標 + 規劃，不需任務資料）。但沒有導航動作空間的實驗，用在 AMR 底盤需要自行以導航資料重新訓練 AC 層；16 秒 / 動作仍不是即時。
-3. **Cosmos 3（含 Cosmos-Reason）**
-   - 事實：程式碼與權重 OpenMDW-1.1；Edge 4B 官方標示可跑在 Jetson AGX Orin / Thor；Generator 輸入含動作，輸出含動作；有 DROID policy 與 Edge policy 範例 checkpoint。Cosmos-Transfer 系列做 Sim2Real 與多控制影片轉換。
-   - 推測：最適合當「合成資料與 Sim2Real 工具箱」（把 Nav2 / Isaac 類模擬畫面轉成擬真影片來擴增視覺訓練資料）；README 與論文摘要都沒有導航 benchmark，導航成效未知。
-4. **Ctrl-World（備選：GE-Sim 2.0）**
-   - 事實：MIT；多視角、逐幀動作條件、位姿記憶；用於評估並改進 VLA 策略（想像中的成功軌跡做 SFT，成功率 +44.7%，摘要）。GE-Sim 2.0 有 world judge 與 25 幀 2.3 秒（H100），但大部分程式碼為 CC BY-NC-SA 4.0。
-   - 推測：對移動操作的手臂策略做離線評估、減少實機試錯；受限於 DROID 固定臂場景，不直接涵蓋移動底盤視角。
-5. **VLN 專用：UniWM / LCVN（備選：VISTAv2、WNM-3D）**
-   - 事實：UniWM 在四個導航 benchmark 與 1X Humanoid 資料上導航成功率最多提升 30%；LCVN 提供 39,016 條軌跡、117,048 條人工驗證指令的語言條件導航資料集，並有 world model + actor-critic 的程式碼。VISTAv2 把想像 rollout 轉成 value map 與既有規劃器做分數融合，不取代規劃器。
-   - 限制：UniWM / LCVN 的 repo 沒有 LICENSE 檔；WNM-3D 權重為非商用研究授權；VISTAv2 與 ImagiNav 未查到程式碼。
-   - 推測：VISTAv2「不取代規劃器、只融合分數」的設計，最容易接進既有 Nav2 / VLN 流程做實驗，但沒有開源可驗證。
+1. **NWM（連同 RAE-NWM、MWM）**：唯一當 MPC 規劃器並在 RECON 與 NoMaD／GNM 比過的開源導航 world model（ATE 1.13 對 1.93、1.87）；NWM 為 CC BY-NC 4.0，README 規劃範例用 8 GPU 取樣 120 條軌跡。推測：較適合離線評估或排序候選軌跡，不適合機載即時閉環。
+2. **V-JEPA 2-AC**：MIT、含權重；300M AC 版用不到 62 小時 Droid 影片後訓練，就能在 Franka 上零樣本影像目標規劃，每個動作 16 秒。推測：沒有導航動作空間實驗，用在底盤要以導航資料重訓 AC 層。
+3. **Cosmos 3（含 Cosmos-Reason）**：OpenMDW-1.1；Edge 4B 官方標示可跑 Jetson AGX Orin／Thor；Cosmos-Transfer 做 Sim2Real。推測：最適合當合成資料與 Sim2Real 工具箱，導航成效未知（沒有導航 benchmark）。
+4. **Ctrl-World（備選：GE-Sim 2.0）**：MIT；多視角、逐幀動作條件，想像成功軌跡做 SFT 讓 VLA 成功率 +44.7%（摘要）；GE-Sim 2.0 大部分程式碼為 CC BY-NC-SA 4.0。推測：適合手臂策略離線評估，不直接涵蓋移動底盤視角。
+5. **VLN：UniWM／LCVN（備選：VISTAv2、WNM-3D）**：UniWM 導航成功率最多 +30%；LCVN 有語言條件導航資料集與程式碼，但兩者 repo 沒有 LICENSE 檔；VISTAv2 把想像 rollout 轉成 value map 與既有規劃器融合，未查到程式碼。推測：VISTAv2 的「只融合分數」最容易接 Nav2，但無法驗證。
 
 未列入前 5 但值得注意（推測）：LingBot-World、Matrix-Game 3.0、HY-WorldPlay 可當「可操控的場景生成器」測試視覺策略的魯棒性，但都以遊戲或一般場景資料訓練，與 AMR 室內導航的分佈差距未驗證。
 

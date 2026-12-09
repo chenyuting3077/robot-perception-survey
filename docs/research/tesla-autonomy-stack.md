@@ -2,7 +2,7 @@
 
 查詢日期：2026-12-09。
 
-範圍：Tesla 自駕的硬體與軟體世代、感知與規劃架構、data engine、模擬、訓練算力、專利、純視覺決策、官方承認的限制與監管事件，最後推論能否搬到數台規模的室內外 AMR。world model / 神經世界模擬器由 [tesla-world-model.md](tesla-world-model.md) 專門處理（另一份筆記，撰寫時尚未確認存在），本文只在相關處一句帶過。
+範圍：Tesla 自駕的硬體與軟體世代、感知與規劃架構、data engine、模擬、訓練算力、專利、純視覺決策、官方承認的限制與監管事件，最後推論能否搬到數台規模的室內外 AMR。world model / 神經世界模擬器由 [tesla-world-model.md](tesla-world-model.md) 專門處理，本文只在相關處一句帶過。
 
 ## 0. 來源規則與標記
 
@@ -14,16 +14,16 @@ Tesla 幾乎不發論文，「一手來源」定義為：Tesla 官方網站與�
 - **[NHTSA]**：從 static.nhtsa.gov 抓原檔 PDF 讀過。
 - **[專利]**：Google Patents 頁面（標題、發明人、日期、摘要、claim 1）讀過。
 - **[官網快照]**：tesla.com 直接連線回 403，改讀 Internet Archive 保存的 Tesla 官網頁面，內容為 Tesla 原文，但不是現行頁面。
-- **[第三方逐字稿]**：影片本身是官方或研討會官方頻道，但文字是 YouTube 自動字幕（用 youtube-transcript-api 取得），可能有誤聽。附原始影片連結與時間點（秒數 t=）。主 session 之後會用瀏覽器核對。
+- **[第三方逐字稿]**：影片本身是官方或研討會官方頻道，但文字是 YouTube 自動字幕（用 youtube-transcript-api 取得），可能有誤聽。附原始影片連結與時間點（秒數 t=）。
 - **[摘錄]**：只有二手轉述（新聞、部落格、release notes 第三方鏡像），原始 X 貼文或 Tesla 頁面我沒讀到。必須核對才能引用。
 - 影片時間點是 YouTube 播放位置，不是演講內部時間。
-- 我沒有讀到任何 X（Twitter）貼文原文。凡是出自 X 貼文的說法一律是 [摘錄]。
+- 除了 Elluswamy 2025-10-24 長文（2026-12-09 核對，見 [tesla-world-model.md](tesla-world-model.md) 第 4 節），X（Twitter）貼文原文都沒讀到。凡是出自其他 X 貼文的說法一律是 [摘錄]。
 
 ## 1. 結論先講
 
 - Tesla 的技術路線是「純相機 + 自家晶片 + 車隊資料迴圈」：2021 年起從 Model 3/Y 移除雷達，2022 年起移除超音波，官方理由是 Tesla Vision 的安全評等與主動安全表現持平或較好（見第 8 節）。
 - 感知從單張影像的 HydraNet，演進為多相機 transformer 轉 BEV 向量空間、加時序 video module（2021），再到直接預測體素佔據的 Occupancy Network 與語言模型式的車道解碼（2022）。
-- 規劃在 2021、2022 是「搜尋 + 連續最佳化」，神經網路只當啟發式與評分；FSD v12（2024 初）起官方說法是整個城市道路堆疊換成單一端到端網路，取代超過 30 萬行 C++（來源是 release notes 的第三方鏡像，[摘錄]）。
+- 規劃在 2021、2022 是「搜尋 + 連續最佳化」，神經網路只當啟發式與評分；FSD v12（2024 初）起官方說法是整個城市道路堆疊換成單一端到端網路，取代超過 30 萬行 C++（[摘錄]，來源為 release notes 第三方鏡像，未核對原文）。
 - Data engine 的核心是影子模式 + 觸發器 + 離線大模型自動標註。2021 年的數字：1000 人以上的標註組織、2.5 百萬個片段、100 億個標籤；2022 年的數字：自動標註每天處理約 50 萬個片段（影片 [第三方逐字稿]）。
 - 算力：Dojo 在 AI Day 2021、2022 大力宣傳；2025 年 8 月傳出關閉（[摘錄]），但 2026 年 Q1 的 SEC deck 仍寫「Dojo 3」繼續。GPU 叢集 Cortex 是主力，Q1 2026 deck 寫 Cortex 1 超過 10 萬、Cortex 2 超過 13 萬 H100 等效。
 - 2025 年 6 月 Austin Robotaxi 上路（初期有安全員），2026 年 1 月起部分無安全員，2026 年 9 月 Cybercab 載客，Q3 2026 deck 說累計無人 Robotaxi 里程接近 200 萬英里。
@@ -278,7 +278,7 @@ SEC 文件連結（本文引用的 Update deck 皆為 8-K 的 Exhibit 99.1，CIK
 
 - HW1（2014、Mobileye）與 HW2.5（2017）、HW4 / AI4 的官方上市日期與規格：tesla.com 連線 403，Internet Archive 的相關支援頁也是 403 或空白。
 - FSD v12 發布日期與 Musk 直播原文、「30 萬行 C++」的 Tesla 原頁：只有 release notes 第三方鏡像（Not a Tesla App）與新聞轉述。
-- X（Twitter）貼文：Elluswamy ICCV 2025 長文已由主 session 用瀏覽器核對全文（2026-12-09，見 `tesla-world-model.md` 第 4 節）。Musk 關於雷達與視覺的貼文（2021-04）、Dojo 關閉貼文（2025-08）、Tesla_AI 的貼文仍沒讀到原文：X 搜尋要登入，網路搜尋也只找到新聞轉述，沒有貼文網址。
+- X（Twitter）貼文：Elluswamy ICCV 2025 長文已核對全文（核對方式：以瀏覽器讀 X 原文，2026-12-09，見 `tesla-world-model.md` 第 4 節）。Musk 關於雷達與視覺的貼文（2021-04）、Dojo 關閉貼文（2025-08）、Tesla_AI 的貼文仍沒讀到原文：X 搜尋要登入，網路搜尋也只找到新聞轉述，沒有貼文網址。
 - 累計 FSD 里程在各季的具體數值：Update deck 只有圖，數字讀不到；只有「2025-01 超過 30 億英里」是文字。
 - AI Day 2021、2022、Autonomy Day、Karpathy、Elluswamy 的演講都沒有官方逐字稿或投影片，我用的是 YouTube 自動字幕，可能有誤聽（例如「metabytes」、「nine flops」、「250 mile 50 million miles」）。
 - PE25012 的結案或後續、Robotaxi 的事故資料（NHTSA SGO）。

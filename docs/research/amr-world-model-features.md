@@ -1,6 +1,8 @@
 # World model 能幫 amr-g7-plus-thor 加的功能
 
-整合同資料夾六份筆記，對照 [amr-g7-plus-thor](https://github.com/chenyuting3077/amr-g7-plus-thor)（2026-12-09 的 main，a03814e）的現況，列出 world model 能新增的功能與先後順序。
+2026-12-09 決定：AMR 目前不需要 world model 功能；走產品方向，Nav2 保留，先做資料收集（F0／階段 1）。本表留作日後有學習式元件時的參考。
+
+整合同資料夾五份筆記，對照 [amr-g7-plus-thor](https://github.com/chenyuting3077/amr-g7-plus-thor)（2026-12-09 的 main，a03814e）的現況，列出 world model 能新增的功能與先後順序。
 
 - 縮寫：**VWM** [visual-world-models.md](visual-world-models.md)、**NAV** [world-models-for-amr-navigation.md](world-models-for-amr-navigation.md)、**DRV** [driving-world-models-for-planning.md](driving-world-models-for-planning.md)、**TST** [tesla-autonomy-stack.md](tesla-autonomy-stack.md)、**TWM** [tesla-world-model.md](tesla-world-model.md)。
 - 本檔的功能設計與排序都是**推測**；事實引用各筆記，筆記裡再追到一手來源。
@@ -34,11 +36,11 @@
 | F0 | 觸發式資料回收 | 接管、卡住、導航失敗時自動存前後數秒的 bag，網頁上可瀏覽與標記 | 觸發器（TST 5.1） | 不需要 world model | Thor | 低 |
 | F1 | 失敗重播與參數回歸測試 | 改了 Nav2 參數或換模型，先拿失敗 bag 在 world model 裡跑反事實，篩掉變差的版本 | 神經世界模擬器的閉環評估、歷史資料驗證（TWM 5） | RAE-NWM、NWM 用自家 bag 微調；Cosmos 3 | 工作站 | 中：要先證明模擬和實車結果相關 |
 | F2 | 聰明的 recovery | 卡住時想像幾個脫困方向，挑一個最可能走得通的，不再只是原地轉或後退 | — | RAE-NWM + CEM、NoMaD 當候選產生器（NAV 7） | Thor（約 1–2 s 可接受） | 低：失敗還有原本的 recovery 當備援 |
-| F3 | 路線預覽 | 7860 網頁顯示「照這條路走，接下來會看到什麼」的預測畫面 | FSD Reality View（TWM 7，[摘錄]） | NWM 系列、Cosmos 3 | Thor 或工作站 | 低：不在控制迴圈裡 |
+| F3 | 路線預覽 | 7860 網頁顯示「照這條路走，接下來會看到什麼」的預測畫面 | FSD Reality View（TWM 7.4，[瀏覽器核對]） | NWM 系列、Cosmos 3 | Thor 或工作站 | 低：不在控制迴圈裡 |
 | F4 | 照片目標導航 | 「去這張照片的地方」：目標來自 ReMEmbR 記憶的影像或 scene graph 的物體截圖，不需要 map 座標 | — | NWM 系列（影像目標是它本來的任務，NAV 2） | Thor，約 1 Hz 出路點，Nav2 執行 | 中：走道長得像時容易認錯 |
 | F5 | 影子模式比對 | 學習式策略在背景跟 Nav2 平行跑，兩者判斷不一致就觸發 F0 存檔 | 影子模式（TST 5.1） | NoMaD、RAE-NWM | Thor | 低：不接控制，只吃 GPU |
 | F6 | 感知訓練資料 | 把 Isaac Sim 的畫面轉得更像真實；自動標註同一空間多趟經過的資料 | 模擬資料與多趟重建自動標註（TST 5.2） | Cosmos Transfer2.5、Cosmos 3（VWM） | 工作站 | 低 |
-| F7 | 變化偵測 | 用「預期會看到的畫面」和實際畫面比對，抓物體搬走或不見（#112 目前 9 次只抓到 1 次） | — | 沒有現成方法，要自己做 | Thor | 高：沒有研究支持，可能不如直接比特徵 |
+| F7 | 變化偵測 | 用「預期會看到的畫面」和實際畫面比對，抓物體搬走或不見（#112 目前 9 次只抓到 1 次；amr-g7-plus-thor #112，B1 run） | — | 沒有現成方法，要自己做 | Thor | 高：沒有研究支持，可能不如直接比特徵 |
 | F8 | 跟人走、導覽（#32、#53） | 預測行人接下來怎麼走，提早讓路或跟上 | — | 沒有 AMR 實例；NWM 訓練資料含 SCAND 的社交場景 | Thor | 高：延遲和準度都沒有數據 |
 | F9 | 訓練時的輔助任務 | 之後若有學習式策略，訓練時加「預測下一幀特徵」，推論零成本 | 訓練用 world model、部署時拿掉（TWM 13） | LAW 式做法（DRV） | 工作站訓練 | 低，但要先有 F5 的策略 |
 
@@ -50,9 +52,9 @@
   - `navigation_control` 的失敗請求
   - scene graph 的 gone 或 revive 事件
 
-  錄製內容要讓影像、`/wheel_odom`、`/cmd_vel_nav`、TF 的時間對齊誤差小於一個控制週期（TWM 13.2）。
-- **F1** 是 Tesla 神經模擬器最核心的用途（TWM 5.1–5.2），也是 Isaac Sim 補不了的：Isaac 要先建場景，F1 直接從實車失敗的那一刻開始。Tesla 的 world model 與策略分開訓練，world model 可用策略拿不到的特權資訊（TWM 4）；對到這台車，world model 訓練時可以多吃 LiDAR 與 nvblox，策略只用相機，兩者才不會犯同一種錯（推測）。上線前要做「可信度門檻」：拿 20 組以上真實試驗和 world model 的預測算相關性（TWM 13 搬不動 3），不夠高就只拿來找問題，不拿來決定能不能上線。
-- **F2** 是 NAV 第 6 節建議的低風險整合點。recovery 本來就不要求即時，Thor 上 1–2 s 可接受。
+  錄製內容要讓影像、`/wheel_odom`、`/cmd_vel_nav`、TF 的時間對齊誤差小於一個控制週期（TWM 13 可借用第 2 項）。
+- **F1** 是 Tesla 神經模擬器最核心的用途（TWM 5 第 1–2 項），也是 Isaac Sim 補不了的：Isaac 要先建場景，F1 直接從實車失敗的那一刻開始。Tesla 的 world model 與策略分開訓練，world model 可用策略拿不到的特權資訊（TWM 4）；對到這台車，world model 訓練時可以多吃 LiDAR 與 nvblox，策略只用相機，兩者才不會犯同一種錯（推測）。上線前要做「可信度門檻」：拿 20 組以上真實試驗和 world model 的預測算相關性（TWM 13 搬不動 3），不夠高就只拿來找問題，不拿來決定能不能上線。
+- **F2** 是 NAV 第 5 節建議的低風險整合點（recovery 節點）。recovery 本來就不要求即時，Thor 上 1–2 s 可接受。
 - **F3** 是最容易做成 demo 的一項；模型輸出就算有幻覺，也只影響畫面，不影響行為。
 - **F4** 跟現有的「開過去」（`standoff.py` 用 scene graph 的 map 座標）重疊。只有在 map 座標不可靠，或目標根本不在地圖上時才有額外價值。
 - **F7、F8** 列出來是因為對到 open issue，但兩份導航筆記都沒找到支撐它們的研究，優先序最低。

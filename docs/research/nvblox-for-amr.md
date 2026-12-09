@@ -12,7 +12,7 @@
 3. 5.1 文件與 quickstart 以 ROS 2 Lyrical、JetPack 7.2 為目標 [S1][S5]；我們是 Jazzy。5.1 能否在 Jazzy 上 build，一手來源查不到（第 7 節）。
 4. ESDF 是 nvblox 最被我們浪費的輸出：目前只經 `static_map_slice` 進 Nav2 的 `NvbloxCostmapLayer`，且設成 `convert_to_binary_costmap: True`，原始碼裡這個模式只保留「距離 ≤ 0 = 致命、其他 = 自由」，公尺距離整個丟掉。MPPI 的 `ObstaclesCritic` 也不直接吃 ESDF，而是從 costmap 的膨脹值反推距離（見第 2 節）。
 5. 3D ESDF 在 ROS 節點裡是「二選一」：`esdf_mode: 3d` 時不發 2D slice（`nvblox_node.cpp` 只在 2D 分支呼叫 `sliceAndPublishEsdf`），3D 只能經 `get_esdf_and_gradient` 服務或 nvblox_torch / C++ API 取得。所以現有 Nav2 nvblox_layer 不能直接切到 3D。要處理桌面懸空障礙，先調 `esdf_slice_max_height`（現為 0.4 m）是零成本的第一步。
-6. #112 的 TSDF 沒變 free，我從原始碼找到 5 個可能機制，其中最值得先驗證的是：`inverse_square_tsdf_distance_penalty` 加權在新表面比舊 voxel 遠超過截斷距離（20 cm）時只給 0.1 倍權重，加上 `max_weight=5`，粗估要幾秒才翻成 free（推測，第 3.4 節）。
+6. #112 的 TSDF 沒變 free（amr-g7-plus-thor #112，B1 run），我從原始碼找到 5 個可能機制，其中最值得先驗證的是：`inverse_square_tsdf_distance_penalty` 加權在新表面比舊 voxel 遠超過截斷距離（20 cm）時只給 0.1 倍權重，加上 `max_weight=5`，粗估要幾秒才翻成 free（推測，第 3.4 節）。
 7. 2D LiDAR 不能直接進 nvblox：節點只訂 `sensor_msgs/PointCloud2`，LiDAR 模型是球面投影的 range image，官方範例與參數都針對 3D LiDAR（VLP16、Ouster OS1、Hesai XT32）；沒有 `LaserScan` 介面。
 8. 人員／動態：`people_segmentation`、`people_detection`、`dynamic` 三種模式存在，但沒有任何一手來源說它會輸出行人速度或追蹤；對「跟人走」（#32）沒有直接幫助，價值在於行人不會在靜態 TSDF 留下殘影。
 9. 官方 nvblox_torch 已有 RADIO 特徵 voxel 層（`add_feature_frame`、`FeatureLayer`），這是跟 C-RADIO 結合最直接的官方做法；ROS 層 5.1 的原始碼裡沒有任何特徵整合。官方自己說這很吃記憶體（範例 >10 GB GPU）。
@@ -219,8 +219,8 @@
 | nvblox_torch `RadioFeatureExtractor` + `Mapper.add_feature_frame(feature_frame, pose, intrinsics)`，特徵存在 `FeatureLayer`，可出特徵 mesh；特徵須 float16 contiguous；範例用的是 AM-RADIO；官方註明範例 >10 GB GPU 記憶體 | 官方 | `release-notes.md` v0.0.8；`torch_examples_deep_features.rst` |
 | 官方限制：特徵重建「特別吃記憶體」，這是「在 3D voxel 存長特徵」的根本限制；nvblox_torch 尚不支援動態模式 | 官方 | `limitations.rst` |
 | ROS 層（isaac_ros_nvblox 5.1）沒有特徵整合：`nvblox_ros` 原始碼搜尋 `feature` 無命中 | 我的搜尋結果 | `nvblox_ros/src`、`include` |
-| 本 repo 的自製 scene graph（C-RADIOv4 特徵進節點、nvblox 只做反證） | 本 repo | `docs/SCENE_GRAPH.md` |
-| 第三方（Khronos、Clio 等） | 本 repo 已有調查，這裡不重複 | `docs/SCENE_GRAPH.md` 與 `docs/research/clio.md` |
+| AMR repo 的自製 scene graph（C-RADIOv4 特徵進節點、nvblox 只做反證） | AMR repo | `amr-g7-plus-thor@a03814e:docs/SCENE_GRAPH.md` |
+| 第三方（Khronos、Clio 等） | AMR repo 已有調查，這裡不重複 | `docs/SCENE_GRAPH.md` 與 `amr-g7-plus-thor@a03814e:docs/research/clio.md` |
 
 推測：以 5 cm voxel、C-RADIOv4 SO400M 的特徵維度（沒查官方維度數字）逐 voxel 存特徵，記憶體會比 Thor 上已有 vLLM + C-RADIO 的剩餘預算大很多；現有的「特徵存在節點上」的做法比較省。驗證：用 nvblox_torch 在小場景（一張桌子）跑特徵重建，量 GPU 記憶體，外推到整個辦公室。
 

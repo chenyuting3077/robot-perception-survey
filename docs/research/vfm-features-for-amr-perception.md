@@ -4,29 +4,28 @@
 
 規則：只採一手來源（論文、官方 repo／README、model card、官方文件）。二手整理只當線索，追不到一手的就標「未追到」。我只讀了 arXiv 摘要頁或 HTML 全文的部分，每條都寫了讀到哪一層（「摘要」＝只讀摘要頁；「全文」＝讀了 HTML 內文，但 WebFetch 單次只回前約 10 萬字，長文後段可能沒讀到）。推測一律標「推測」並寫驗證方式。
 
-不重做的內容：RADIO 本身的機器人用法、10 種用途表、Jetson 的 NGC 吞吐數字，見 `c-radio-for-amr.md`（下稱 [CR]）；nvblox 見 `nvblox-for-amr.md`；現行物體 scene graph 見 AMR repo `docs/SCENE_GRAPH.md`（`origin/main`，下稱 [AMR]）。
+不重做的內容：RADIO 本身的機器人用法、10 種用途表、Jetson 的 NGC 吞吐數字，見 `c-radio-for-amr.md`（下稱 [CR]）；nvblox 見 `nvblox-for-amr.md`；現行物體 scene graph 見 `amr-g7-plus-thor@a03814e:docs/SCENE_GRAPH.md`（下稱 [AMR]）。
 
 ## 0. 結論摘要
 
 1. 沒有任何一篇一手來源直接用 C-RADIO（任何版本）做本文七個題目。所有「能否替換」都是推測，證據只來自 C-RADIOv4 技術報告的基準（SPair 對應、Probe3d 深度、SA-Co 分割）與 [AMR] 自己的重播數字。
-2. #112 物體搬走：最有用的新做法是「視角式缺席檢查」（FOUND-IT++：把快取的物體框投到現在的畫面，該看得到卻沒偵測到就判消失，實機 20/20 抓到），與現行 TSDF 投票是不同機制，可並行。它用的是 SAM3 文字提示；C-RADIOv4 換掉 SAM3 的 vision encoder 後 SA-Co 平均 cgF1 54.1 掉到 40.3–44.7，所以不保證等價，要實測。DINOv3 patch 配對式（OASIS-Map、SceneDiff）可用 `dino_v3` 頭近似，同樣無人量過。
+2. #112 物體搬走：最有用的新做法是「視角式缺席檢查」（FOUND-IT++：把快取的物體框投到現在的畫面，該看得到卻沒偵測到就判消失，實機 20/20 抓到），與現行 TSDF 投票是不同機制，可並行。它用的是 SAM3 文字提示；C-RADIOv4 換掉 SAM3 的 vision encoder 後 SA-Co cgF1 低於 SAM3 原 encoder（見 [c-radio-for-amr.md](c-radio-for-amr.md) §4.2），所以不保證等價，要實測。DINOv3 patch 配對式（OASIS-Map、SceneDiff）可用 `dino_v3` 頭近似，同樣無人量過。
 3. #32 人跟隨：沒有 SAM2 跟人的輪式室內實機論文；SAM2 在 Jetson AGX Orin 只找到論壇一則約 2 FPS（PyTorch，模型大小未寫）；凍結 DINOv2／CLIP 做 ReID 在零樣本表上很弱（mAP 平均 0.7–2.0%，SigLIP2 約 6.7%）。C-RADIOv4 沒有 SAM2 對應頭（只有 SAM3）。建議以深度＋LiDAR 連續性為主，外觀特徵只當輔助。
 4. 開放詞彙偵測分割：現行「C-RADIO 詞表分割」是固定詞表，其他方法（YOLOE、NanoOWL、Grounding DINO 1.5 Edge、SAM3）是自由文字或提示式。Jetson 上有一手速度的只有 NanoOWL（AGX Orin 25–95 FPS，僅 image encoder）與 NanoSAM（AGX Orin 8.1 ms 全流程）；SAM3 與 Grounding DINO 在 Thor／Orin 沒有官方速度。
 5. #102 關係邊：所有找到的機器人場景圖（ConceptGraphs、OpenSplatGraph、Relational Scene Graphs）都用「3D 幾何規則或框 IoU 提候選，再由 LLM／VLM 標關係」，沒有一篇用 CLIP／SigLIP 特徵直接判 on/under/near；Open3DSG 明講 CLIP 類方法不適合關係預測。結論：on/under/near 用幾何，不需要 C-RADIO 特徵。
 6. 深度：DINOv2 骨幹的 Depth Anything V2／3 有 Jetson 一手數字（Depth Anything V2 ViT-S 微調後 TensorRT BF16：AGX Orin 19.9 FPS、Thor 52.6 FPS，4 張一批、輪式 RoboMaster）。玻璃／反光：單目深度模型在透明物體上也不穩（LayeredDepth：最佳現成模型 70.43%）；AnchorD（DA3-Mono＋感測器深度因子圖）是目前最直接的補救，但無 Jetson 數字。C-RADIOv4 的深度只有線性探針數字，沒有可輸出公制深度的證據，不建議換。
 7. 異常／keyframe／檢索：只有「DINOv2 patch 最近鄰」「DINOv2 相鄰幀餘弦分段選 keyframe」「CLIP 新穎度重排視角」這類類比證據，皆非輪式實機；ReMEmbR 家族存的是文字或 Cosmos-Embed1 向量，沒有 SigLIP／RADIO 影像向量的證據。
 8. 授權要注意：YOLO-World GPL-3.0、YOLOE AGPL-3.0、Depth Anything V2 Base/Large 與 DA3 Large/Giant 是 CC-BY-NC-4.0、DINOv3 有專屬授權、SAM3 是 SAM License（需 HF 申請）。
-9. 建議先試（第 5 節）：(1) #112 視角式缺席檢查＋dino_v3 patch 差異，在 B1 的 9 個搬走物體上與 TSDF 的 1/9 比；(2) 玻璃／反光深度：Depth Anything V2-S／DA3-Small＋AnchorD 式融合，先在 Thor 量速度；(3) #32 先量 sim／bag 上 dino_v3／siglip2-g 人框特徵當輔助 ReID 的換人率，SAM2 暫不採用。
-10. 查不到或互相矛盾的清單見第 6 節。
+9. 建議先試（第 10 節）：(1) #112 視角式缺席檢查＋dino_v3 patch 差異，在 B1 的 9 個搬走物體上與 TSDF 的 1/9（amr-g7-plus-thor #112，B1 run）比；(2) 玻璃／反光深度：Depth Anything V2-S／DA3-Small＋AnchorD 式融合，先在 Thor 量速度；(3) #32 先量 sim／bag 上 dino_v3／siglip2-g 人框特徵當輔助 ReID 的換人率，SAM2 暫不採用。
+10. 查不到或互相矛盾的清單見第 11 節。
 
 ## 1. C-RADIOv4 替換的共通前提
 
-下面「對應頭」欄都依這幾點判斷，均為一手：
+下面「對應頭」欄都依這幾點判斷：
 
-- C-RADIOv4 的 teacher 是 SigLIP2-g、DINOv3-7B、SAM3，SO400M 約 431M 參數，輸入 256–2048 px、每 16 px 一個 patch，授權 NVIDIA Open Model License（可商用）。HF card 輸出 `summary` 與 `features`（形狀 `(B,T,D)`），card 沒有寫 adaptor 名稱與取法 [HF]。`siglip2-g`／`dino_v3`／`sam3` 這三個頭名稱來自 [CR]／AMR repo，我沒在原始碼重新確認（見第 6 節）。
-- SAM3 那條線不是「輸出特徵的頭」：技術報告寫 C-RADIOv4 讓核心視覺模型可以取代 SAM3 的 Perception Encoder，SAM3 的 decoder 保持不動；Table 5 的 SA-Co/Gold 實例分割 cgF1 平均：SAM3 54.1、C-RADIOv4 H-G 44.7、H-VDT8 43.7、SO400M-G 41.4、SO400M-VDT8 40.3；最差的子集是 fg_sports_equipment（SAM3 65.5 對 SO400M 38.4）與 wiki_common（42.5 對 22.2）[TR]。示範程式在 `mranzinger/sam3-radio`（SAM License，README 沒有 RADIO 用法與速度，細節在 demo 檔，我沒讀）[SR]。技術報告的圖只展示影像文字提示，沒有影片追蹤的量測（我讀到的範圍內），所以「用 C-RADIO 做 SAM3 影片追蹤」沒有證據。
+- 頭對應：`siglip2-g` ↔ CLIP／SigLIP、`dino_v3` ↔ DINO、`sam3` ↔ SAM3 的 vision encoder（decoder 仍是 SAM3，不是輸出特徵的頭；示範程式 [SR]）。基本資料與基準數字見 [c-radio-for-amr.md](c-radio-for-amr.md) §2 與 `amr-g7-plus-thor@a03814e:docs/research/c-radio.md`。頭名稱來自 [CR]／AMR repo，我沒在原始碼重新確認（見第 11 節）。
+- 換上 C-RADIOv4 後 SA-Co cgF1 低於 SAM3 原 encoder，見 [c-radio-for-amr.md](c-radio-for-amr.md) §4.2；技術報告只展示影像文字提示，「用 C-RADIO 做 SAM3 影片追蹤」沒有證據 [TR]。
 - 沒有 SAM1／SAM2 的對應頭：技術報告只提 SAM3（並說舊版 RADIO 曾支援 SAM adaptor）[TR]。
-- 對應與幾何：C-RADIOv4-H 的 SPair 60.57、NAVI 63.44；Probe3d 深度 85.55、法向 61.70；SO400M 為 60.01、62.44、85.29、61.91（Table 4；表頭五欄只有四個值，我依 Table 1 對照判斷欄位，見第 6 節）[TR]。C-RADIOv3-H 的深度 86.18 還比 v4-H 高 [TR]。
 - patch 大小：DINOv3 是 /16 [D3]，DINOv2 是 /14 [D2]，C-RADIOv4 是 /16 [HF]。拿 DINOv2 的下游方法換 `dino_v3`，patch 格子大小不同，任何要在 patch 上做配對的方法都要重新量。16 px 以下小物體會漏是 [AMR] 已記的限制。
 - 「不用重訓」的判斷：只吃凍結特徵、沒有可學習模組的方法（最近鄰、餘弦相似度、平均池化）換特徵不用重訓；有訓練好的 head／cross-attention 的方法（Robust SCD、Depth Anything 的 DPT）特徵空間變了就必須重訓。這是推測，驗證方式列在各條。
 
@@ -43,21 +42,16 @@
 - 模型與特徵：變化偵測本身是幾何的：用「射線庫」檢查某片段上的點是否落在先前已觀測的自由空間，沒有學習式描述子；語意前端在真機用 OneFormer，消融用 SAM＋CLIP 開放詞彙分割。論文沒提 DINO。
 - 實機：Clearpath Jackal（輪式，RealSense D455）與 Spot；運算是 i7-12700H 筆電 CPU、32 GB RAM（沒用 GPU 數字）。
 - 速度：active window 每幀約 45.5 ± 9.2 ms；變化偵測與整併每次小於 100 ms。[AMR] 實測 Thor 約 2 幀/s、RAM 峰值 19.2 GB（[AMR] 已寫，與論文筆電數字不同機器，不可直接比）。
-- 數字：Table I 4D 變化偵測 Apartment（真值位姿）precision 31.3、recall 69.1；Office 24.5／54.2。Jackal mezzanine：precision 87.0、recall 66.7。F1 欄與 P/R 的調和平均對不上，見第 6 節。
+- 數字：Table I 4D 變化偵測 Apartment（真值位姿）precision 31.3、recall 69.1；Office 24.5／54.2。Jackal mezzanine：precision 87.0、recall 66.7。F1 欄與 P/R 的調和平均對不上，見第 11 節。
 - 程式碼：ROS 2 版 2025-10 釋出，BSD-3-Clause，在 Ubuntu 24.04＋Jazzy 測過，README 自述「不穩定、功能未完備」；語意推論需 TensorRT（閉集），否則只剩開放集。
 - 對應 C-RADIOv4：不適用（變化偵測不用特徵）。前端分割可換成 C-RADIO 詞表分割，[AMR] 已經這樣做。
 
 ### 2.2 FOUND-IT++（MIT-SPARK，2026-10，最相關）
-- 任務：階層場景圖上的找物、抓取、歸位，含「物體消失／新增」偵測。來源：[FI]（全文）。
-- 怎麼偵測：消失：把快取物體框的角點投到現在的相機畫面，判斷「應該看得到」；對應該看得到的物體，用物體標籤對當前 RGB 跑 SAM3，沒偵測到就判消失（沒報門檻）。新增：只看上次查詢之後的 submap，用 Perception Encoder 嵌入對查詢文字做餘弦排序，已顯示過的幀去掉，再依序跑 SAM3，第一次沒偵測到就停。
-- 模型：SAM3（文字提示）、Perception Encoder（PE-L14 預設）、VGGT-Ω（256 px）；單目未校正 RGB。
-- 實機：Cobot Magic 移動操作機器人（論文沒寫底盤型態，但用輪編碼器里程計，推測是輪式）；10 個任務、5 個場景、20 個物體、每場景交換兩個物體。消失 20/20、新增 18/20；兩次失敗是被移動的物體沒找到。
-- 速度：論文說在 Jetson Thor 即時跑，但只給一個 Thor 數字：單次物體查詢約 100 ms；FPS（預設 8.2、純幾何 19.5）是 RTX 3090 的 Replica 數字，不是 Thor。session 約 520 MB。
-- 限制：3RScan 110 組場景對的變化偵測 recall 0.408、precision 只有 0.064（大型家具被切成多個物體造成假變化）。
-- 程式碼：摘要連結 MIT-SPARK/FOUND-IT；內文同時寫「發表後釋出」，授權未寫（見第 6 節）。
+- 重點：把快取物體框投到現在的畫面，對「應該看得到」的物體用標籤跑 SAM3 文字提示，沒偵測到就判消失；實機消失 20/20、新增 18/20，但 3RScan 上 precision 只有 0.064（大型家具被切成多個物體）[FI]。程式碼 https://github.com/MIT-SPARK/FOUND-IT 為 BSD-2-Clause、機器人端 FOUND-IT_robot 為 MIT（依 `amr-g7-plus-thor@a03814e:docs/research/found-it.md` 第 1、3 節，該筆記讀的是 GitHub 頁面；論文本身沒寫授權）。
+- 模型、流程、硬體（AgileX Cobot Magic、Jetson Thor）與其他數字見 `amr-g7-plus-thor@a03814e:docs/research/found-it.md` 第 3 節，本文不重複。
 - 對應 C-RADIOv4：
-  - 「文字提示偵測」換成 C-RADIO：兩條路。(a) `sam3` 路徑：用 sam3-radio 換掉 SAM3 的 vision encoder，decoder 仍是 SAM3，SA-Co 掉 10–14 分（[TR]），且要額外跑 848M 參數的 SAM3 [S3repo]；(b) 用 [AMR] 現成的 C-RADIO 詞表分割／`siglip2-g` patch 對文字的相似度，在「該看得到」的投影框內判斷標籤是否存在。(b) 零額外模型，但詞表固定、16 px 以下漏偵測（[AMR] 已記），而且 FOUND-IT++ 的消失偵測沒有 (b) 這種詞表固定的前提。
-  - 可否直接替換：(b) 可以不重訓，但「等價於 SAM3 文字提示」是推測。驗證：見第 5 節實驗 1。
+  - 「文字提示偵測」換成 C-RADIO：兩條路。(a) `sam3` 路徑：用 sam3-radio 換掉 SAM3 的 vision encoder，decoder 仍是 SAM3，SA-Co cgF1 低於 SAM3 原 encoder（見 [c-radio-for-amr.md](c-radio-for-amr.md) §4.2），且要額外跑 848M 參數的 SAM3 [S3repo]；(b) 用 [AMR] 現成的 C-RADIO 詞表分割／`siglip2-g` patch 對文字的相似度，在「該看得到」的投影框內判斷標籤是否存在。(b) 零額外模型，但詞表固定、16 px 以下漏偵測（[AMR] 已記），而且 FOUND-IT++ 的消失偵測沒有 (b) 這種詞表固定的前提。
+  - 可否直接替換：(b) 可以不重訓，但「等價於 SAM3 文字提示」是推測。驗證：見第 10 節試 1。
   - 注意誤報來源：被遮擋、視角太斜、光照；論文自己的 3RScan 數字 precision 0.064 說明要有「該看得到」的幾何檢查（深度遮擋、距離、視角），我們有 nvblox TSDF 可做這件事（推測）。
 
 ### 2.3 OASIS-Map（Oxford，2026-07，arXiv 2607.14899）
@@ -68,7 +62,7 @@
 - 數字：Car Park 替換物 precision 0.924、recall 0.732、F1 0.783；靜態 0.736；出現／消失 0.592。3RScan 搬移物 3D 變化偵測 precision 0.699、recall 0.236、F1 0.353。
 - 程式碼：無（只有專案頁）。
 - 對應 C-RADIOv4：`dino_v3` 頭。可否直接替換：推測可以（C-RADIO 的 dino_v3 頭由 DINOv3-7B 蒸餾；SPair 60.57 顯示對應能力不弱，但沒有與原 DINOv3 同尺寸頭對比的數字，[TR] 未報 DINOv3 的 Probe3d 於同表）。是否要重訓：不用（只用餘弦匹配）；風險是 16 px 對應的粗細與蒸餾後特徵的噪音。驗證：同一批前後 keyframe 配對，比 dino_v3 頭與 backbone 特徵對 patch 匹配的 recall。
-- 注意：和 topics 清單裡的「OASIS」（arXiv 2610.30589，Beihang）是不同論文，見第 6 節。
+- 注意：和 topics 清單裡的「OASIS」（arXiv 2610.30589，Beihang）是不同論文，見第 11 節。
 
 ### 2.4 FOCUS（2026-10，arXiv 2610.05639）
 - 任務：細粒度開放詞彙變化偵測（半靜態場景）。來源：[FO]（全文）。
@@ -130,7 +124,7 @@
 ### 3.2 SAM 2 與 Jetson
 - 一手：SAM 2.1 速度（A100，torch 2.5.1／CUDA 12.4）：tiny 91.2、small 84.8、base_plus 64.1、large 39.5 FPS；程式碼與權重 Apache 2.0；`vos_optimized=True` 可整模型 torch.compile 加速影片推論 [S2repo]。
 - Jetson：官方沒有數字。NVIDIA 論壇一則 Jetson AGX Orin 64 GB 的貼文回報約 2 FPS（影片傳播 115 幀 2.46 it/s），沒寫模型大小與解析度，回覆只建議開 MAXN 與鎖時脈 [FOR]；這是使用者貼文，不是官方基準。
-- Isaac ROS：`isaac_ros_segment_anything2` 用 Triton＋ONNX 後端，只保留條件幀與最後一個偵測幀的記憶（不是官方影片 predictor），範例用 `sam2.1_hiera_tiny`；頁面無 FPS 表，也沒寫授權；頁面的套件是 `ros-lyrical-*`（release-5.1）[IS2]。我們是 Jazzy，是否有對應分支沒確認（見第 6 節）。
+- Isaac ROS：`isaac_ros_segment_anything2` 用 Triton＋ONNX 後端，只保留條件幀與最後一個偵測幀的記憶（不是官方影片 predictor），範例用 `sam2.1_hiera_tiny`；頁面無 FPS 表，也沒寫授權；頁面的套件是 `ros-lyrical-*`（release-5.1）[IS2]。我們是 Jazzy，是否有對應分支沒確認（見第 11 節）。
 - SAM-MT（arXiv 2607.08688，搜尋結果摘要）報告 SAM2.1-B+ 在桌面 GPU 1 個目標 37.2 FPS、3 個目標 17.8 FPS；我沒讀原文，僅當線索。
 - 對應 C-RADIOv4：沒有 SAM2 對應頭。若要跟人時追蹤，可用 SAM3 的追蹤器，但 SAM3 論文只寫「約 5 個併發物體近即時」，影片追蹤沒有 ms/FPS，單張 H200 約 30 ms（100+ 物體）[S3]；C-RADIO 換 PE 後的追蹤器行為沒有證據。
 
@@ -143,11 +137,11 @@
 - 對應 C-RADIOv4：它的主幹與 DINO 特徵不是這裡的重點；若要改用 C-RADIO 當視覺編碼器就是重訓整個 VLA，推測，沒人做過。價值在於「Orin Nano 上 SAM2 decoder＋小編碼器可以到 5 Hz」這個存在證明，但平台是四足。
 
 ### 3.4 ReID 的 VFM 證據（沿用並驗證 [CR] 引用的論文）
-- 《Person Re-ID in 2025》（arXiv 2601.20598）Table 2 零樣本 mAP（9 個資料集平均，我自己算）：CLIP-B/32 0.68、B/16 0.50、L/14 0.70；SigLIP2-256 6.74、384 6.69；DINOv2-B/14 1.97、L/14 1.91；DINOv3 與 RADIO 都沒評。DINOv2 範圍 0.32–4.70 與文字「0.3–4.7%」吻合；其他文字與表有出入（見第 6 節）。[RI]（全文）
+- 《Person Re-ID in 2025》（arXiv 2601.20598）Table 2 零樣本 mAP（9 個資料集平均，我自己算）：CLIP-B/32 0.68、B/16 0.50、L/14 0.70；SigLIP2-256 6.74、384 6.69；DINOv2-B/14 1.97、L/14 1.91；DINOv3 與 RADIO 都沒評。DINOv2 範圍 0.32–4.70 與文字「0.3–4.7%」吻合；其他文字與表有出入（見第 11 節）。[RI]（全文）
 - RPF-Search（arXiv 2503.02188）：輪式差速 Scout-Mini＋立體相機、YOLOX＋深度的追蹤與 ReID（沿用作者前作，內文未用 DINO／CLIP／SAM）；辦公室 U 型轉角 10/10 成功、走廊多人場景成功次數比去掉自適應策略多 7、8 次；運算與 FPS 未寫（我讀到的範圍內）。這是「輪式室內跟人、不用 VFM」的對照基線，不是 VFM 的證據。[RP]
 - CARPE-ID（arXiv 2310.19413）：持續適應 ReID，摘要說在移動機器人跟人任務實測；骨幹與平台摘要頁沒寫，未讀全文。
 
-小結（#32）：沒有一手來源證明「凍結 DINO／CLIP／C-RADIO 特徵」能撐住跟人的 ReID；已有的零樣本數字顯示很弱。推測：外觀特徵只能當「追蹤器＋深度／LiDAR 連續性」之上的輔助分數。驗證與實驗見第 5 節。
+小結（#32）：沒有一手來源證明「凍結 DINO／CLIP／C-RADIO 特徵」能撐住跟人的 ReID；已有的零樣本數字顯示很弱。推測：外觀特徵只能當「追蹤器＋深度／LiDAR 連續性」之上的輔助分數。驗證與實驗見第 10 節。
 
 ## 4. 開放詞彙偵測分割、Jetson 速度、與 scene graph 現行做法對照
 
@@ -174,8 +168,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 - 兩者都是離線整場景方法、無機器人實測。對應 C-RADIOv4：CLIP → `siglip2-g`、SAM → `sam3`；[AMR] 的做法本質上就是「per-mask 平均 patch 特徵」，與 OpenMask3D 的多視角融合同類。取代它們的優先度低（我們已有 5 cm 格子整併）。
 
 ### 4.2 Clio（arXiv 2404.13696）
-- 任務：任務驅動的場景圖（資訊瓶頸分群）。模型：FastSAM 產片段、CLIP ViT-L/14（附錄 H 也試 OpenCLIP ViT-H-14）；Spot 實機，筆電 RTX 4090；每幀 0.23–0.31 s（RTX 3090）；批次全圖分群約 30 s，不適合線上；程式碼 MIT-SPARK/Clio，授權與 ROS 版本在我讀的範圍內未寫（[AMR] 寫它是 ROS 1）。[CL]（全文，部分）
-- 對應：CLIP → `siglip2-g`（推測可替換，[AMR] 已用）；這是現行設計已吸收的部分。
+- 對應：CLIP（ViT-L/14）→ `siglip2-g`（推測可替換，[AMR] 已用），這是現行設計已吸收的部分；批次全圖分群約 30 s，不適合線上 [CL]。模型、參數、程式碼與 ROS 版本細節見 `amr-g7-plus-thor@a03814e:docs/research/clio.md`。
 
 ### 4.3 與 scene graph 現行做法的結論
 - 現行做法在這幾點不輸給對照方法：免 ultralytics／open_clip、一次 forward 同時給分割與兩種特徵；弱點是詞表固定與 16 px 以下漏偵測。
@@ -183,7 +176,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 
 ## 5. 物體關係與空間推理（#102：on/under/near）
 
-- ConceptGraphs（arXiv 2309.16650）：全文。關係邊：先算每對物體節點的 3D 框 IoU，用最小生成樹修剪，再把兩物體的描述與 3D 位置丟給 LLM，要它描述「可能的空間關係」，輸出開放詞彙標籤（例如「a on b」「a may be stored in b」），不是固定 on/under/near 規則。模型：SAM、CLIP（也可 DINO）、LLaVA 7B 描述、GPT-4（gpt-4-0613）；CG-D 變體用 RAM＋Grounding DINO。機器人：Jackal（VLP-16、RealSense D435i）導航、Spot Arm 抓放。論文無硬體與速度，並說 LVLM／專有 LLM 的成本「可能很高」。程式碼：專案站，授權未讀。[CG]
+- ConceptGraphs（arXiv 2309.16650）：關係邊由 3D 重疊提候選、最小生成樹修剪，再交給 LLM 標開放詞彙關係，不是固定 on/under/near 規則；特徵（CLIP）只用在物體檢索，不判關係 [CG]。模型、程式碼與論文／程式不一致處見 `amr-g7-plus-thor@a03814e:docs/research/conceptgraphs.md`。
 - Open3DSG（arXiv 2402.12259）：全文，部分。點雲輸入；OpenSeg 做像素特徵蒸餾、CLIP 編碼類別查詢（也當基線）、InstructBLIP（Vicuna 7B）預測關係、BERT 映射到 3DSSG 的固定標籤；內文明寫「直覺的 CLIP 類方法不適合開放詞彙關係預測」。ScanNet、3DSSG，無機器人；無程式碼連結（專案頁）。[OSG]
 - What's "up" with VLMs（arXiv 2310.19785，EMNLP 2023）：摘要頁。18 個 VLM 在空間關係基準 What'sUp 上都很差（BLIP 56%，人類 99%）；原因之一是 LAION-2B 缺乏可靠的空間關係資料；摘要頁沒給 CLIP／SigLIP 逐關係（on／under／left／right）數字。資料與程式碼：github.com/amitakamath/whatsup_vlms。[WU]
 - Relational Scene Graphs for Object Grounding（arXiv 2602.04635）：全文。用 GPT-4o 從建圖時的影像（目標與錨點用 mask 上色圈出）產生開放詞彙邊，閉集邊含 on、near；結果：開放與閉集沒有統計顯著差異（GPT-5：0.8462 vs 0.8077；GPT-4o：0.6923 vs 0.7308），作者說瓶頸是邊的可靠性；離線評估，無機器人實驗；只釋出 prompt（github.com/aalto-intelligent-robotics/object_grounding_scene_graph）。[RG]
@@ -198,7 +191,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 ## 6. 深度、法向、幾何
 
 - Depth Anything V2（arXiv 2406.09414）：摘要頁；模型 25M–1.3B；比 SD 系模型快 10 倍以上；repo：Small 24.8M 為 Apache-2.0，Base 97.5M／Large 335.3M 為 CC-BY-NC-4.0，Giant 1.3B「coming soon」；有 Small／Base 的公制深度模型；repo 無 Jetson 說明與速度表，連結了社群的 TensorRT／ONNX 實作。[DA2]
-  - NVIDIA TAO 的 NvDepthAnythingV2（NGC）：ViT-L（建在 DINOv2 ViT-L，約 3.6×10⁸ 參數）、相對深度、NVIDIA Open Model License、可商用；FP16 ONNX trtexec、輸入 3×518×914、batch 32：Jetson AGX Orin 3.71 FPS、Jetson AGX Thor 3.34 FPS。[NGC]（Thor 比 Orin 慢，原因未說明，見第 6 節。）
+  - NVIDIA TAO 的 NvDepthAnythingV2（NGC）：ViT-L（建在 DINOv2 ViT-L，約 3.6×10⁸ 參數）、相對深度、NVIDIA Open Model License、可商用；FP16 ONNX trtexec、輸入 3×518×914、batch 32：Jetson AGX Orin 3.71 FPS、Jetson AGX Thor 3.34 FPS。[NGC]（Thor 比 Orin 慢，原因未說明，見第 11 節。）
 - 輪式實機＋Jetson：〈用單眼深度的教師學生全向導航〉（arXiv 2603.01999）：DJI RoboMaster S1（麥克納姆輪）、Depth Anything V2 ViT-S（25M）以 24,499 組倉庫 RGB-深度微調、TensorRT BF16；4 張一批 50.16 ± 8.22 ms：AGX Orin 19.9 FPS、Orin NX 10.1、Thor 52.6；8 m × 8 m 場地 3 個終點各 10 次，LiDAR 教師約 37%、學生 80%；無程式碼連結。[TSN]（全文）
 - Depth Anything 3（arXiv 2511.10647）：摘要說單一 plain transformer（如 vanilla DINO 編碼器）即可；repo 範例設定用 DinoV2 vitb。授權：Base、Small、Metric-Large、Mono-Large 是 Apache-2.0；Giant、Large、Nested 是 CC BY-NC 4.0。公制：`metric_depth = focal * net_output / 300`（DA3METRIC-LARGE）。repo 無 Jetson 指引，只連到社群的 ROS 2＋TensorRT 專案。[DA3]
 - Prompt Depth Anything（arXiv 2412.14015）：以低成本 LiDAR 當提示、輸出可達 4K 的公制深度；摘要沒提透明物體，授權未讀。我們的 RealSense 是主動紅外立體，不是 LiDAR，是否能當提示是推測。[PDA]
@@ -263,6 +256,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 三項都不碰 Nav2 控制、離線重播或影子模式。
 
 ### 試 1：#112 視角式缺席檢查＋dino_v3 patch 差異
+- 其中 (b) dino_v3 patch 差異在 B1 run 上的量測，與 [c-radio-for-amr.md](c-radio-for-amr.md) §9 第 3 項相同，合併執行。
 - 資料：#112 提到的 B1 run（`datasets/s106/b1/keyframes.pkl`）的 9 個搬走物體與其餘靜態節點。
 - 做法：對每個節點、搬走後的每張 keyframe，用位姿與深度（可加 nvblox TSDF 判斷遮擋）把節點 3D 框投到畫面，只保留「應該看得到」的幀（距離、視角、未被遮擋）。在這些幀裡計兩個分數：(a) [AMR] 詞表分割在投影框內是否還有該節點的名詞；(b) 框內 `dino_v3` patch 特徵對節點儲存外觀特徵的最大餘弦。
 - 指標：9 個搬走物體的 recall，與靜態節點的誤報率；與 TSDF 現行的 1/9 並排；若有空，在 x86 上用原版 SAM3 文字提示（SAM License、需 HF 申請）當上界，看 sam3-radio 與詞表分割各掉多少。
@@ -289,7 +283,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 - sam3-radio 的速度、影片追蹤結果、README 的 RADIO 用法（README 只有 SAM3 內容，細節在 demo 檔，我沒讀）。
 - Grounding DINO 1.5 Edge 的 75.2 FPS 用的是哪個裝置（摘要沒寫）；權重與授權是否開放。
 - NanoOWL 在 Orin Nano 的實測 FPS（表中為 TBD）；YOLOE 在 Jetson 的 FPS（文件只說 n、s 可在 Jetson 跑）。
-- FOUND-IT++ 在 Thor 的逐模組 FPS（只有單次查詢約 100 ms）、「消失」檢查的門檻、程式碼授權。
+- FOUND-IT++ 在 Thor 的逐模組 FPS（只有單次查詢約 100 ms）、「消失」檢查的門檻。程式碼授權論文沒寫；`amr-g7-plus-thor@a03814e:docs/research/found-it.md` 依 GitHub 頁面寫主 repo BSD-2-Clause、FOUND-IT_robot MIT，我沒自己讀 repo。
 - Khronos 與 FOCUS／OASIS-Map／Where Did I Leave My Glasses／OpenSplatGraph 的程式碼授權或程式碼本身；OASIS-Map 用的 DINOv3 尺寸。
 - on/under/near 的幾何門檻數值（OpenSplatGraph 沒給）；CLIP／SigLIP 在 What'sUp 的逐關係數字（只讀到摘要頁）。
 - 玻璃門／玻璃牆的 RGB-D 補救中，同時有 Depth Anything、輪式實機與 Jetson 速度的論文；AnchorD 沒有玻璃專屬結果與執行時間。
@@ -298,7 +292,7 @@ Jetson 補充：SAM3 的 TensorRT 版本只找到 Embedl 的 HF card：「只在
 
 互相矛盾或需要保留：
 - Khronos 論文 Table I：Apartment 真值位姿 precision 31.3、recall 69.1 但 F1 64.6；Jackal 實驗 precision 87.0、recall 66.7 卻寫 F1 93.9（調和平均約 75.5）。推測 F1 與 P/R 用不同定義，沒驗證。
-- FOUND-IT++：摘要說「程式碼可取得」，內文說「發表後釋出」；底盤型態內文沒寫（輪式是我由輪編碼器推測）；使用者 topics 檔寫「在 Jetson Thor 上機」，論文只給 100 ms 單次查詢，FPS 是 3090。
+- FOUND-IT++：摘要說「程式碼可取得」，內文說「發表後釋出」（found-it.md 也記了這個衝突，並以 repo 為準）；授權：本文先前寫「未寫」是指論文，found-it.md 依 GitHub 頁面寫 BSD-2-Clause，兩者不衝突，以 repo 為準；底盤型態內文沒寫（輪式是我由輪編碼器推測）；使用者 topics 檔寫「在 Jetson Thor 上機」，論文只給 100 ms 單次查詢，FPS 是 3090。
 - OptiGeo：使用者 topics 檔列 GitHub 連結，我讀到的摘要頁只有專案頁，沒有程式碼連結。
 - OASIS：topics 檔的「OASIS」（arXiv 2610.30589，Beihang，ACM MM 2026，摘要頁無模型與程式碼細節）與本文的 OASIS-Map（arXiv 2607.14899，Oxford）是不同論文，不要混用。
 - arXiv 2605.02667 是 AnchorD；搜尋工具的摘要把它與「GlassRecon 資料集、室內導航玻璃」連在一起，但我讀到的全文裡沒有這些內容，沿用的只有論文本文。

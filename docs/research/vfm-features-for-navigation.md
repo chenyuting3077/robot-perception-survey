@@ -27,7 +27,7 @@ RADIO 本身在機器人上的用法（RayFronts、RADSeg、WildOS／ExploRFM、
 
 ## 2. C-RADIOv4 頭對照原則
 
-C-RADIOv4：教師為 SigLIP2-g-384、DINOv3-7B、SAM3（`TR` §2.1），有 summary 向量與每 16 px 一個的 patch token，adaptor 頭為 `siglip2-g`、`dino_v3`、`sam3`；頭的定義、維度、授權見 `c-radio.md`（AMR repo）與 CR。以下是本文用的對應規則。
+頭對應：`siglip2-g` ↔ CLIP／SigLIP、`dino_v3` ↔ DINO、`sam3` ↔ SAM3 的 vision encoder（`TR` §2.1）。基本資料與基準數字見 CR §2 與 `amr-g7-plus-thor@a03814e:docs/research/c-radio.md`。以下是本文用的對應規則。
 
 | 原本用的 | 在方法裡的角色 | 對應 C-RADIOv4 | 能否直接替換 |
 |---|---|---|---|
@@ -35,7 +35,7 @@ C-RADIOv4：教師為 SigLIP2-g-384、DINOv3-7B、SAM3（`TR` §2.1），有 sum
 | CLIP 對齊的 dense 特徵（LSeg、OpenSeg、SED、MaskCLIP 類） | 像素級語言特徵，投到 3D 或 2D 地圖 | `siglip2-g` 頭的 patch 特徵 | 半可（推測）。一般 ViT 的 patch 與文字對得不好，RayFronts 把最後一層改成 NACLIP 式局部注意力才能用（CR）；v4 沒人量過 |
 | DINO／DINOv2／DINOv3 的 patch 特徵 | 相似度、聚類、自監督可通行性、VPR | `dino_v3` 頭 patch，或 backbone patch | 多半可（推測）。特徵空間不同，要重訓下游的小 head 或重建 VLAD 詞彙；已訓練好的 head（如 WVN、STEPP）不能直接掛 |
 | DINO 的 CLS | 地點辨識全域向量 | `dino_v3` 頭 summary，或 backbone summary | 推測可；AnyLoc 用的是中層 value 特徵不是 CLS，CR 已列驗證方式 |
-| SAM／SAM2 的遮罩 | 提供候選物件、區域 | `sam3` 頭 | 只能換 SAM3 的 vision encoder，解碼器仍是 SAM3（`TR` §3.2、CR §4.2）；cgF1 掉到 40.3～44.7（SAM3 54.1，CR 引 `TR` Table 5）。若方法用的是 SAM1／2，要驗證換成 SAM3 提示介面是否相容（推測） |
+| SAM／SAM2 的遮罩 | 提供候選物件、區域 | `sam3` 頭 | 只能換 SAM3 的 vision encoder，解碼器仍是 SAM3（`TR` §3.2）；換上 C-RADIOv4 後 SA-Co cgF1 低於 SAM3 原 encoder，見 CR §4.2。若方法用的是 SAM1／2，要驗證換成 SAM3 提示介面是否相容（推測） |
 | 在 VLM 裡面的視覺塔（EVA-CLIP、SigLIP） | LLM 的視覺 token | backbone patch＋重新對齊 | 不能直接換。NVIDIA 自家 Nemotron Nano V2 VL 用 CRadioV2-H（CR §2），表示可行，但要重做視覺語言對齊訓練 |
 | 策略的 EfficientNet／ResNet | 端到端導航策略的影像編碼器 | backbone dense／summary | 要重訓策略。有證據顯示凍結蒸餾型或 DINO 編碼器有利（第 3.3 節） |
 | BLIP-2 ITM、GLIP、GroundingDINO、GLEE | 偵測或圖文匹配分數 | 無對應頭 | 不能。最多用 siglip2-g 的 cosine 近似 ITM 分數（推測） |
@@ -172,11 +172,12 @@ C-RADIOv4：教師為 SigLIP2-g-384、DINOv3-7B、SAM3（`TR` §2.1），有 sum
    - 最小實驗：同一份資料、同樣的小頭，量動作預測誤差與影子模式下和 Nav2 的偏差；至少保留「新場地」一組。FAINT 的 0.13 vs 0.80 是實機閉環，離線誤差不能等同，但可先排除明顯無效的選項。
    - 風險：FAINT 的優勢來自 DAgger（BC 0.23 vs DAgger 0.80），只用行為複製可能看不出差異；要有一些 on-policy 資料才公平。
 3. **室內可通行性影子模式（對照 STEPP）**
+   - 與 CR §9 第 2 項相同，合併執行。
    - 做法：接 `dino_v3` patch 的重建式編解碼器（STEPP 做法），訓練資料用人帶車或遙控走過的路徑；與 nvblox ESDF 逐格比對。
    - 最小實驗：挑含地毯、斜坡、玻璃門、電線的 bag 片段，統計視覺「可走」但 nvblox「不可走」與反向的比例，並抽樣人工看。同時加 OWLS 的對照組：`dino_v3` patch 相似度（不訓練）vs `siglip2-g` 對文字（「地板」「地毯」）＋ `sam3`。
    - 風險：OWLS 顯示不訓練的 DINOv3 patch 相似度很差；STEPP 是在腿式機器人上測的，輪式機器人相機視角較低、樣本分布不同（推測）。
 
-VPR（3.4 節）建議排在第 4 順位：用 CR #1 的驗證方案（同棟樓不同日期的 recall@1／5，加 NDT 發散時救回率），聚合頭可先用 AnyLoc 式免訓練 VLAD。
+VPR（3.4 節）建議排在第 4 順位：用 CR #1 的驗證方案（同棟樓不同日期的 recall@1／5，加 NDT 發散時救回率），聚合頭可先用 AnyLoc 式免訓練 VLAD。與 CR §9 第 3 項相同，合併執行。
 
 ## 7. 查不到或互相矛盾
 
