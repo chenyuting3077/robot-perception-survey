@@ -12,6 +12,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussians](https://arxiv.org/abs/2612.11255) · [專案頁](https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project) | 未確認 | 純 RGB 的 3DGS SLAM：以預訓練光流先驗補足深度資訊，並用逐像素平面高斯在有限記憶體下表示場景，改善室內外的渲染與位姿 | | 未公開 | AAAI 2027 |
 | 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
 | 2026-12 | [DALIO](https://arxiv.org/abs/2611.40511) | HKU MaRS / HIT Shenzhen | 「按需運算」LIO：以退化感知的批次選點模組動態調整使用的點數，搭配自適應多解析度地圖，降低運算量 | | 未公開 | TMech 2026 |
 | 2026-11 | [PadLoc](https://arxiv.org/abs/2611.05172) | HTW Berlin | 免訓練的平面圖定位後端：用主要牆向產生少量位姿候選、以遮罩 NCC 比對自由空間，再用移動位姿高斯混合貝氏濾波，取代稠密 (x,y,θ) 網格，狀態大小不隨軌跡增長 | Bonn LiLocBench 比 UnLoc 的 SR@1m 高 23–32 pp（輪式里程計）；Hilti-Trimble 純相機魚眼 5 條序列中 3 條 online SR@2m 0.90–0.98 | [GitHub](https://github.com/mbookhahn/padloc) | WACV 2027 |

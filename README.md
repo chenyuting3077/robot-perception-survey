@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-08
+最後更新：2026-12-10
 
 ## 目錄
 
@@ -329,6 +329,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussians](https://arxiv.org/abs/2612.11255) · [專案頁](https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project) | 未確認 | 純 RGB 的 3DGS SLAM：以預訓練光流先驗補足深度資訊，並用逐像素平面高斯在有限記憶體下表示場景，改善室內外的渲染與位姿 | | 未公開 | AAAI 2027 |
 | 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
 | 2026-12 | [DALIO](https://arxiv.org/abs/2611.40511) | HKU MaRS / HIT Shenzhen | 「按需運算」LIO：以退化感知的批次選點模組動態調整使用的點數，搭配自適應多解析度地圖，降低運算量 | | 未公開 | TMech 2026 |
 | 2026-11 | [PadLoc](https://arxiv.org/abs/2611.05172) | HTW Berlin | 免訓練的平面圖定位後端：用主要牆向產生少量位姿候選、以遮罩 NCC 比對自由空間，再用移動位姿高斯混合貝氏濾波，取代稠密 (x,y,θ) 網格，狀態大小不隨軌跡增長 | Bonn LiLocBench 比 UnLoc 的 SR@1m 高 23–32 pp（輪式里程計）；Hilti-Trimble 純相機魚眼 5 條序列中 3 條 online SR@2m 0.90–0.98 | [GitHub](https://github.com/mbookhahn/padloc) | WACV 2027 |
@@ -590,6 +591,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [CrossSeg3D](https://arxiv.org/abs/2612.10305) · [專案頁](https://enzezhu2001.github.io/CrossSeg3D) | 未確認 | 跨機體的線上 3D 實例分割：把實例演化寫成非線性時空狀態估計，處理不同感測器造成的尺度差異與物件移動造成的記憶錯位，室內外通用 | | 未公開 | AAAI 2027 |
 | 2026-10 | [F2G-Pose](https://arxiv.org/abs/2610.31623) · [專案頁](https://jrryzh.github.io/F2G-Pose/) | Fudan Univ. / Shanghai Innovation Institute | 凍結 RADIO 基礎特徵抬升到局部點雲，單次 feed-forward 同時預測類別層級位姿、尺寸與補全形狀 | SOPE、ROPE 達 SOTA（作者自報）；位姿推論 28 FPS | [GitHub](https://github.com/jrryzh/F2G-Pose) | NeurIPS 2026 |
 
 更早的 1 篇見 [topics/det3d.md](topics/det3d.md)。

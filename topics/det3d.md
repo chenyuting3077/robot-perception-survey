@@ -10,5 +10,6 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [CrossSeg3D](https://arxiv.org/abs/2612.10305) · [專案頁](https://enzezhu2001.github.io/CrossSeg3D) | 未確認 | 跨機體的線上 3D 實例分割：把實例演化寫成非線性時空狀態估計，處理不同感測器造成的尺度差異與物件移動造成的記憶錯位，室內外通用 | | 未公開 | AAAI 2027 |
 | 2026-10 | [F2G-Pose](https://arxiv.org/abs/2610.31623) · [專案頁](https://jrryzh.github.io/F2G-Pose/) | Fudan Univ. / Shanghai Innovation Institute | 凍結 RADIO 基礎特徵抬升到局部點雲，單次 feed-forward 同時預測類別層級位姿、尺寸與補全形狀 | SOPE、ROPE 達 SOTA（作者自報）；位姿推論 28 FPS | [GitHub](https://github.com/jrryzh/F2G-Pose) | NeurIPS 2026 |
 | 2026-09 | [Co-3DGT](https://arxiv.org/abs/2608.19973) | UESTC / SUTD / Hainan | 開放詞彙 3D 偵測在物件發現階段做共同蒸餾，訓練階段用雙重引導降低不準的框與語意的影響 |  | [GitHub](https://github.com/shangboyuan/Co-3DGT) | ECCV 2026 |
