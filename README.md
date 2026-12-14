@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-10
+最後更新：2026-12-14
 
 ## 目錄
 
@@ -645,6 +645,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [GeoAnchor / SQA3D-C](https://arxiv.org/abs/2612.16572) | 未確認 | 3D-LMM 在雜訊、稀疏點雲下空間推理會退化：提出受控劣化的 SQA3D-C 基準，並用不重訓原模型的 adapter 修復解碼端視覺 token | 15 種劣化設定下復原 21.7% EM 損失；ARKitScenes-SQA 相對 EM +5.5%、MMVR-SQA +9.6%（作者自報） | 未公開 | AAAI 2027 |
 | 2026-10 | [ClusterSplat](https://arxiv.org/abs/2610.36462) · [專案頁](https://jaesung8.github.io/clustersplat/) | KAIST | 在 3DGS 中做 3D grounding，不用閾值或 top-ratio 過濾，改以語意叢集選出目標 Gaussian，同時輸出 2D 遮罩與 3D Gaussian 集合 | ScanRefer 3D mIoU 23.33、mAcc@0.25 43.38（作者稱優於 LangSplat、OpenGaussian） | 未公開 | NeurIPS 2026 |
 | 2026-10 | [P³-VLM](https://arxiv.org/abs/2610.28018) · [專案頁](https://p3vlm.insait.ai/) | INSAIT, Sofia Univ. | 指出 3D VLM 依賴 bounding box 造成語意洩漏，改用單一 3D 點當 prompt，三路徑（位置、任務、情境）架構、不需偵測器 | 點提示下 location-grounded captioning 52.1%（作者稱 SOTA）；盲 LLM 在 Nr3D 從 36.4% 降到 18.0% | 未公開 | NeurIPS 2026 |
 
