@@ -11,6 +11,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [SensitiveSplat](https://arxiv.org/abs/2612.21270) · [專案頁](https://badrinaths.github.io/SensitiveSplat/) | 未確認 | feed-forward 3DGS 的高斯數隨輸入視角數增加而冗餘：以渲染敏感度分數挑出低貢獻高斯做剪枝，加自蒸餾保持品質，不需逐場景優化即可連續調整圖元預算 | 多資料集與剪枝比例下 PSNR 最多高出前作 3 dB，渲染快 2.4 倍（作者自報） | 未公開 | AAAI 2027 |
 | 2026-11 | [WildAnySplat](https://arxiv.org/abs/2611.31023) · [專案頁](https://wildanysplat.github.io/) | Huawei Noah's Ark Lab | 師生框架：教師看乾淨影像、學生看含遮擋物與光照變化的野外影像，學出一致的 feed-forward 3DGS 表示 | | 未公開 | SIGGRAPH Asia 2026 |
 | 2026-11 | [MoGe-4D](https://arxiv.org/abs/2611.32198) · [專案頁](https://microsoft.github.io/MoGe-4D) | USTC / Microsoft Research / UCAS / Tsinghua | feed-forward 以成對的 allocentric、egocentric 動態點圖查詢統一幾何與運動，context encoder 快取全域特徵、輕量 query encoder 解碼稠密點圖 | | 未公開 | arXiv |
 | 2026-11 | [Anchor3R](https://arxiv.org/abs/2606.05035) | UCAS / Horizon Robotics / HKUST | 以當前幀為座標中心預測視窗相對位姿與局部幾何，重疊預測組成相對位姿圖，做線上更新與含回環的運動平均 | 只用 48 幀訓練，可處理超過 10,000 幀串流且 GPU 記憶體有界 | [GitHub](https://github.com/polar-explorer/Anchor3R) | CoRL 2026 |

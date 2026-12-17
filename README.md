@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-14
+最後更新：2026-12-17
 
 ## 目錄
 
@@ -186,6 +186,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [Plann3r](https://arxiv.org/abs/2612.24826) · [專案頁](https://plann3r.github.io/) | 未確認 | 以 3D 為基礎預測像素級測地距離規劃成本（任意子目標像素），不同於前作的影像級純量成本；接進 VGGT-Nav 同時做離線建圖全域規劃與執行期定位加局部 costmap 條件化控制策略 | 在 prior-traversal 導航基準上規劃與導航均大幅優於基線，有 sim-to-real 實機展示（作者自報） | 未公開 | CoRL 2026 |
 | 2026-11 | [Attention-Aware Cost-map Tuning](https://arxiv.org/abs/2611.16725) | 東北大學 | 用 3D 骨架即時分類行人是否分心看手機，對分心者動態加大 cost-map 安全邊界，不只靠軌跡預測 | 12 人 252 次使用者實驗，流暢度（p=0.003）與可預測性（p=0.034）優於 LiDAR-only 與純軌跡預測，行進時間未增加 | 未公開 | RO-MAN 2026 |
 | 2026-11 | [VINE](https://arxiv.org/abs/2611.16282) | 筑波大學 | 用監督式學習從外部固定相機影像估計視角不變的障礙物地圖，再交給 PPO 或 A*，解決 PPO 直接吃外部影像學不起來 | 模擬中相機位置隨機，導航成功率仍高於使用車載相機的 PPO | 未公開 | ISSI 2027 |
 | 2026-11 | [MessyNav](https://arxiv.org/abs/2611.07417) · [專案頁](https://messynav.github.io) | UC Berkeley / Stanford | VLM 先做 affordance 推理決定推開、拿起或避開擋路物件，再做任務規劃，零樣本互動式導航 | 移動操作機實機成功率比最強基線高 27 pp | 未公開 | CoRL 2026 |
@@ -434,6 +435,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [SensitiveSplat](https://arxiv.org/abs/2612.21270) · [專案頁](https://badrinaths.github.io/SensitiveSplat/) | 未確認 | feed-forward 3DGS 的高斯數隨輸入視角數增加而冗餘：以渲染敏感度分數挑出低貢獻高斯做剪枝，加自蒸餾保持品質，不需逐場景優化即可連續調整圖元預算 | 多資料集與剪枝比例下 PSNR 最多高出前作 3 dB，渲染快 2.4 倍（作者自報） | 未公開 | AAAI 2027 |
 | 2026-11 | [WildAnySplat](https://arxiv.org/abs/2611.31023) · [專案頁](https://wildanysplat.github.io/) | Huawei Noah's Ark Lab | 師生框架：教師看乾淨影像、學生看含遮擋物與光照變化的野外影像，學出一致的 feed-forward 3DGS 表示 | | 未公開 | SIGGRAPH Asia 2026 |
 | 2026-11 | [MoGe-4D](https://arxiv.org/abs/2611.32198) · [專案頁](https://microsoft.github.io/MoGe-4D) | USTC / Microsoft Research / UCAS / Tsinghua | feed-forward 以成對的 allocentric、egocentric 動態點圖查詢統一幾何與運動，context encoder 快取全域特徵、輕量 query encoder 解碼稠密點圖 | | 未公開 | arXiv |
 | 2026-11 | [Anchor3R](https://arxiv.org/abs/2606.05035) | UCAS / Horizon Robotics / HKUST | 以當前幀為座標中心預測視窗相對位姿與局部幾何，重疊預測組成相對位姿圖，做線上更新與含回環的運動平均 | 只用 48 幀訓練，可處理超過 10,000 幀串流且 GPU 記憶體有界 | [GitHub](https://github.com/polar-explorer/Anchor3R) | CoRL 2026 |
@@ -490,6 +492,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [ARStereo](https://arxiv.org/abs/2612.21621) | 未確認 | 以轉接器把凍結單目深度基礎模型的特徵轉成匹配感知特徵，並以單目與雙目差異引導視差迭代修正，另建 25K 對合成非朗伯資料集，改善透明與反光區的零樣本雙目匹配 | Booster 達 SOTA，KITTI、Middlebury 維持領先或相當（作者自報） | [GitHub](https://github.com/alexxx-yyer/ARStereo) | AAAI 2027 |
 | 2026-11 | [OptiGeo](https://arxiv.org/abs/2608.29881) · [專案頁](https://mx-liu6.github.io/OptiGeo-web/) | DiDi / HKU / SUSTech | 把透明、反光區的失敗歸因於真實深度監督的感測器偏差，用乾淨幾何教師與殘差修剪對齊修正，少量透明物渲染資料當乾淨監督 | 30M 參數在透明場景 benchmark 勝過 300M 單目與十億級多視角模型；一般零樣本深度仍具競爭力 | [GitHub](https://github.com/mx-liu6/OptiGeo) | CoRL 2026 |
 
 更早的 6 篇見 [topics/perception-3d.md](topics/perception-3d.md)。
@@ -645,6 +648,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [CogSpace](https://arxiv.org/abs/2612.20859) | 未確認 | 把感知、推理與幾何計算解耦的空間智慧 agent：外部建構公制 3D 表示 Spatial Mirror，MLLM 只以空間認知原語寫偽碼規劃，運算交給執行引擎 | 七個空間推理基準達 SOTA 或相當（作者自報） | [GitHub](https://github.com/fhfjsd1/CogSpace) | AAAI 2027 |
 | 2026-12 | [GeoAnchor / SQA3D-C](https://arxiv.org/abs/2612.16572) | 未確認 | 3D-LMM 在雜訊、稀疏點雲下空間推理會退化：提出受控劣化的 SQA3D-C 基準，並用不重訓原模型的 adapter 修復解碼端視覺 token | 15 種劣化設定下復原 21.7% EM 損失；ARKitScenes-SQA 相對 EM +5.5%、MMVR-SQA +9.6%（作者自報） | 未公開 | AAAI 2027 |
 | 2026-10 | [ClusterSplat](https://arxiv.org/abs/2610.36462) · [專案頁](https://jaesung8.github.io/clustersplat/) | KAIST | 在 3DGS 中做 3D grounding，不用閾值或 top-ratio 過濾，改以語意叢集選出目標 Gaussian，同時輸出 2D 遮罩與 3D Gaussian 集合 | ScanRefer 3D mIoU 23.33、mAcc@0.25 43.38（作者稱優於 LangSplat、OpenGaussian） | 未公開 | NeurIPS 2026 |
 | 2026-10 | [P³-VLM](https://arxiv.org/abs/2610.28018) · [專案頁](https://p3vlm.insait.ai/) | INSAIT, Sofia Univ. | 指出 3D VLM 依賴 bounding box 造成語意洩漏，改用單一 3D 點當 prompt，三路徑（位置、任務、情境）架構、不需偵測器 | 點提示下 location-grounded captioning 52.1%（作者稱 SOTA）；盲 LLM 在 Nr3D 從 36.4% 降到 18.0% | 未公開 | NeurIPS 2026 |
