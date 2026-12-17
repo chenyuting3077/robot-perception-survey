@@ -11,6 +11,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [Plann3r](https://arxiv.org/abs/2612.24826) · [專案頁](https://plann3r.github.io/) | 未確認 | 以 3D 為基礎預測像素級測地距離規劃成本（任意子目標像素），不同於前作的影像級純量成本；接進 VGGT-Nav 同時做離線建圖全域規劃與執行期定位加局部 costmap 條件化控制策略 | 在 prior-traversal 導航基準上規劃與導航均大幅優於基線，有 sim-to-real 實機展示（作者自報） | 未公開 | CoRL 2026 |
 | 2026-11 | [Attention-Aware Cost-map Tuning](https://arxiv.org/abs/2611.16725) | 東北大學 | 用 3D 骨架即時分類行人是否分心看手機，對分心者動態加大 cost-map 安全邊界，不只靠軌跡預測 | 12 人 252 次使用者實驗，流暢度（p=0.003）與可預測性（p=0.034）優於 LiDAR-only 與純軌跡預測，行進時間未增加 | 未公開 | RO-MAN 2026 |
 | 2026-11 | [VINE](https://arxiv.org/abs/2611.16282) | 筑波大學 | 用監督式學習從外部固定相機影像估計視角不變的障礙物地圖，再交給 PPO 或 A*，解決 PPO 直接吃外部影像學不起來 | 模擬中相機位置隨機，導航成功率仍高於使用車載相機的 PPO | 未公開 | ISSI 2027 |
 | 2026-11 | [MessyNav](https://arxiv.org/abs/2611.07417) · [專案頁](https://messynav.github.io) | UC Berkeley / Stanford | VLM 先做 affordance 推理決定推開、拿起或避開擋路物件，再做任務規劃，零樣本互動式導航 | 移動操作機實機成功率比最強基線高 27 pp | 未公開 | CoRL 2026 |
