@@ -4188,6 +4188,12 @@
    "year": 2026,
    "venue": "IEEE Robotics and Automation Letters",
    "citationCount": 0
+  },
+  "2612.23596": {
+   "title": "Super Visual Mimic: Learning Perceptive Humanoid Control in Hours",
+   "year": 2026,
+   "venue": "",
+   "citationCount": 0
   }
  },
  "stars": {
@@ -4626,7 +4632,8 @@
   "zju3dv/EfficientLoFTR": 1066,
   "zju3dv/LoFTR": 2981,
   "zju3dv/NeuralRecon": 2291,
-  "zst1406217/VR-Robo": 200
+  "zst1406217/VR-Robo": 200,
+  "SuperVisualMimic/SuperVisualMimic": 284
  },
  "hf": {
   "2312.03275": 0,
@@ -5306,7 +5313,8 @@
   "2602.02459": 4,
   "2602.12351": null,
   "2606.01332": null,
-  "2610.33172": null
+  "2610.33172": null,
+  "2612.23596": null
  },
  "arxiv": {
   "2312.02126": {
@@ -8019,6 +8027,10 @@
   },
   "2611.08368": {
    "comments": "",
+   "journal_ref": ""
+  },
+  "2612.23596": {
+   "comments": "Code and videos at: https://supervisualmimic.github.io/",
    "journal_ref": ""
   }
  }

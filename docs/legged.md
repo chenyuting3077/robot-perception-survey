@@ -49,6 +49,7 @@
 | 主流 | 引用、獲獎 | 2022 | [Legged Optimization Control Survey](https://arxiv.org/abs/2211.11644) | Notre Dame / UPenn / LAAS-CNRS 等 | 回顧足式機器人模型式最佳化控制的綜述 | T-RO 2024 | 335 | 未公開 |
 | 主流 | 引用、獲獎、知名 | 2022 | [Perceptive NMPC](https://arxiv.org/abs/2208.08373) | ETH | 以凸落腳區約束嵌入全身 NMPC 的感知式運動 | T-RO 2023 | 333 | 未公開 |
 | 新興 | 獲獎、知名 | 2022 | [AMP for Locomotion](https://arxiv.org/abs/2203.15103) | UC Berkeley / Google | 用對抗式動作先驗取代繁瑣的手調獎勵，四足實機學出自然且節能的步態 | IROS 2022<br>入圍 Best Paper | 219 | 未公開 |
+| 新興 | 推薦 | 2026 | [SuperVisualMimic](https://arxiv.org/abs/2612.23596) · [專案頁](https://supervisualmimic.github.io/) | Yale / MIT / UCSD | 在地形感知的可微分 world model 裡，特權動作追蹤器與深度影像策略共用馬達解碼器單階段聯合訓練；單 GPU 7 小時學會 16 種跑酷障礙，2 GPU 小時勝過訓練 41 小時的 PHP，G1 實機 | arXiv | 0 | [284](https://github.com/SuperVisualMimic/SuperVisualMimic) |
 | 新興 | 獲獎 | 2026 | [DAWN](https://arxiv.org/abs/2609.29092) · [專案頁](https://dawn-parkour.github.io/) | KOREATECH | 在 world model 裡學習去除深度雜訊，跑酷策略不需手調深度濾波器 | IROS 2026<br>入圍 Best Paper | 1 | 未公開 |
 
 ### 最新論文
