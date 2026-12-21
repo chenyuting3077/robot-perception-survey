@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-17
+最後更新：2026-12-21
 
 ## 目錄
 
@@ -130,6 +130,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [FedHVLN](https://arxiv.org/abs/2612.28974) | 未確認 | 聯邦式 VLN：各客戶端保留自己的導航器，只共享相容的語言端模組（指令編碼器、Speaker、特徵生成器），解決不同模型寬度無法直接平均參數的問題 | R2R val-seen SR 64.45%／SPL 61.69%（作者自報）；跨寬度共享比同寬度共享 SR +3.1 個百分點 | 未公開 | ICLR 2027 |
 | 2026-11 | [Compass 1](https://arxiv.org/abs/2611.12087) · [專案頁](https://www.archon.tech/research/compass1) | Archon | 導航基礎模型同時做語言理解與影片生成，用稀疏關鍵幀加顯式歷史地圖保存約 2 分鐘視覺記憶，再用三類結構化 VQA 監督訓練回溯；只用單目 RGB 影片，跨輪式、四足、人形、無人機 | 開放世界評測整體成功率 79.4%（最強基線 17.8%）；歷史回溯 0%→58%；釋出 500+ 小時實機互動與 2,000+ 小時標註網路影片 | 未公開 | arXiv |
 | 2026-11 | [CPNav](https://arxiv.org/abs/2611.10366) | UCLA | 以 conformal prediction 離線校準 VLM 的動作評分，附有限樣本保證；搭配無碰撞運動基元與帶回溯的樹狀探索，無地圖物件導航，校準層可套在任何 VLM 策略 | HM3D v0.2 SR／SPL 相對未校準基線 +6.2%／+11.4%，MP3D +12.4%／+8.8%；實機（Hiwonder MentorPi）+24.9%／+15.2% | [GitHub](https://github.com/practice-lab-ucla/CPnav) | arXiv |
 | 2026-11 | [CSG-Nav](https://arxiv.org/abs/2611.11978) · [專案頁](https://xr-ui.github.io/CSGNav.github.io/) | 廣東省人工智慧與數字經濟實驗室（深圳）、深圳大學 | 零樣本物件導航，融合開放詞彙偵測信心、以高斯衰減壓低遠距觀測權重，並用深度 3D 定位做幾何確認才停止，降低 VLM 幻覺造成的方向偏差 | HM3Dv1／HM3Dv2／MP3D 成功率 58.9%／71.6%／44.3%；室內外實機部署 | 未公開 | Information Fusion 2026 |
