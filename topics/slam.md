@@ -12,6 +12,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [ReCoLoc](https://arxiv.org/abs/2612.37525) · [專案頁](https://zizhuoli.github.io/ReCoLoc/) | 未確認 | 3DGS 視覺定位：高斯中心不等於實際觀測的場景點，改為把區域檢索與點座標預測分開，為高斯地標配上依查詢條件的座標函數，改善 PnP 位姿 | | [GitHub](https://github.com/ZizhuoLi/ReCoLoc) | ICLR 2027 |
 | 2026-12 | [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussians](https://arxiv.org/abs/2612.11255) · [專案頁](https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project) | 未確認 | 純 RGB 的 3DGS SLAM：以預訓練光流先驗補足深度資訊，並用逐像素平面高斯在有限記憶體下表示場景，改善室內外的渲染與位姿 | | 未公開 | AAAI 2027 |
 | 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
 | 2026-12 | [DALIO](https://arxiv.org/abs/2611.40511) | HKU MaRS / HIT Shenzhen | 「按需運算」LIO：以退化感知的批次選點模組動態調整使用的點數，搭配自適應多解析度地圖，降低運算量 | | 未公開 | TMech 2026 |

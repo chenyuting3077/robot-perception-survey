@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-21
+最後更新：2026-12-24
 
 ## 目錄
 
@@ -130,6 +130,9 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [FS-Nav](https://arxiv.org/abs/2612.34800) | 未確認 | 零樣本物件導航的快慢雙系統：System 1 不用大模型執行導航，System 2 以非同步建構的場景圖（AESG）做大模型語意推理，兩者平行運作以降低大模型延遲 | | 未公開 | Pattern Recognition |
+| 2026-12 | [GRONav](https://arxiv.org/abs/2612.36646) | 未確認 | 長距離語言條件的拓樸導航：檢索依動作與軌跡脈絡、地圖壓縮依語意組成、導航依單目深度蒸餾出的幾何結構，讓視覺證據針對各決策而非只靠外觀 | CARLA 與四足實機實驗檢索準確度與導航皆有提升（作者自報） | 未公開 | ICLR 2027 |
+| 2026-12 | [SCOPE](https://arxiv.org/abs/2612.37020) | 未確認 | 診斷有記憶的導航代理為何失敗：固定策略、給定真實場景知識後仍失敗的 35 個任務中，24 個源於自身或目標定位錯誤、記憶地點與當前視角比對錯誤；針對性修正可補救其中 15 個 | 128 個任務、64 個室內場景（作者自報） | 未公開 | ICLR 2027 |
 | 2026-12 | [FedHVLN](https://arxiv.org/abs/2612.28974) | 未確認 | 聯邦式 VLN：各客戶端保留自己的導航器，只共享相容的語言端模組（指令編碼器、Speaker、特徵生成器），解決不同模型寬度無法直接平均參數的問題 | R2R val-seen SR 64.45%／SPL 61.69%（作者自報）；跨寬度共享比同寬度共享 SR +3.1 個百分點 | 未公開 | ICLR 2027 |
 | 2026-11 | [Compass 1](https://arxiv.org/abs/2611.12087) · [專案頁](https://www.archon.tech/research/compass1) | Archon | 導航基礎模型同時做語言理解與影片生成，用稀疏關鍵幀加顯式歷史地圖保存約 2 分鐘視覺記憶，再用三類結構化 VQA 監督訓練回溯；只用單目 RGB 影片，跨輪式、四足、人形、無人機 | 開放世界評測整體成功率 79.4%（最強基線 17.8%）；歷史回溯 0%→58%；釋出 500+ 小時實機互動與 2,000+ 小時標註網路影片 | 未公開 | arXiv |
 | 2026-11 | [CPNav](https://arxiv.org/abs/2611.10366) | UCLA | 以 conformal prediction 離線校準 VLM 的動作評分，附有限樣本保證；搭配無碰撞運動基元與帶回溯的樹狀探索，無地圖物件導航，校準層可套在任何 VLM 策略 | HM3D v0.2 SR／SPL 相對未校準基線 +6.2%／+11.4%，MP3D +12.4%／+8.8%；實機（Hiwonder MentorPi）+24.9%／+15.2% | [GitHub](https://github.com/practice-lab-ucla/CPnav) | arXiv |
@@ -331,6 +334,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [ReCoLoc](https://arxiv.org/abs/2612.37525) · [專案頁](https://zizhuoli.github.io/ReCoLoc/) | 未確認 | 3DGS 視覺定位：高斯中心不等於實際觀測的場景點，改為把區域檢索與點座標預測分開，為高斯地標配上依查詢條件的座標函數，改善 PnP 位姿 | | [GitHub](https://github.com/ZizhuoLi/ReCoLoc) | ICLR 2027 |
 | 2026-12 | [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussians](https://arxiv.org/abs/2612.11255) · [專案頁](https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project) | 未確認 | 純 RGB 的 3DGS SLAM：以預訓練光流先驗補足深度資訊，並用逐像素平面高斯在有限記憶體下表示場景，改善室內外的渲染與位姿 | | 未公開 | AAAI 2027 |
 | 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
 | 2026-12 | [DALIO](https://arxiv.org/abs/2611.40511) | HKU MaRS / HIT Shenzhen | 「按需運算」LIO：以退化感知的批次選點模組動態調整使用的點數，搭配自適應多解析度地圖，降低運算量 | | 未公開 | TMech 2026 |
@@ -436,6 +440,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [DMap](https://arxiv.org/abs/2612.35478) | 未確認 | 從凍結的多視角基礎模型潛在特徵取得稠密對應，並以規則 2D 像素網格上的視角圖做高效稠密 bundle adjustment，補回直接回歸丟失的次像素幾何約束 | | 未公開 | ICLR 2027 |
 | 2026-12 | [SensitiveSplat](https://arxiv.org/abs/2612.21270) · [專案頁](https://badrinaths.github.io/SensitiveSplat/) | 未確認 | feed-forward 3DGS 的高斯數隨輸入視角數增加而冗餘：以渲染敏感度分數挑出低貢獻高斯做剪枝，加自蒸餾保持品質，不需逐場景優化即可連續調整圖元預算 | 多資料集與剪枝比例下 PSNR 最多高出前作 3 dB，渲染快 2.4 倍（作者自報） | 未公開 | AAAI 2027 |
 | 2026-11 | [WildAnySplat](https://arxiv.org/abs/2611.31023) · [專案頁](https://wildanysplat.github.io/) | Huawei Noah's Ark Lab | 師生框架：教師看乾淨影像、學生看含遮擋物與光照變化的野外影像，學出一致的 feed-forward 3DGS 表示 | | 未公開 | SIGGRAPH Asia 2026 |
 | 2026-11 | [MoGe-4D](https://arxiv.org/abs/2611.32198) · [專案頁](https://microsoft.github.io/MoGe-4D) | USTC / Microsoft Research / UCAS / Tsinghua | feed-forward 以成對的 allocentric、egocentric 動態點圖查詢統一幾何與運動，context encoder 快取全域特徵、輕量 query encoder 解碼稠密點圖 | | 未公開 | arXiv |
@@ -595,6 +600,8 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [Splat in Place (SIP)](https://arxiv.org/abs/2612.32879) | 未確認 | 點雲分割導向的 3DGS 重建：每點初始化一個高斯並保留身分，重建時就建立點與高斯對應，再用高斯支撐範圍做鄰域聚合 | | 未公開 | ICLR 2027 |
+| 2026-12 | [AMGF3D](https://arxiv.org/abs/2612.32854) | 未確認 | 室內 RGB-D 3D 偵測的選擇式融合：依局部 3D 脈絡逐體素加權多尺度影像特徵，並以門控調節投影影像證據，降低深度不連續與對齊誤差的影響 | | 未公開 | BMVC 2026 |
 | 2026-12 | [CrossSeg3D](https://arxiv.org/abs/2612.10305) · [專案頁](https://enzezhu2001.github.io/CrossSeg3D) | 未確認 | 跨機體的線上 3D 實例分割：把實例演化寫成非線性時空狀態估計，處理不同感測器造成的尺度差異與物件移動造成的記憶錯位，室內外通用 | | 未公開 | AAAI 2027 |
 | 2026-10 | [F2G-Pose](https://arxiv.org/abs/2610.31623) · [專案頁](https://jrryzh.github.io/F2G-Pose/) | Fudan Univ. / Shanghai Innovation Institute | 凍結 RADIO 基礎特徵抬升到局部點雲，單次 feed-forward 同時預測類別層級位姿、尺寸與補全形狀 | SOPE、ROPE 達 SOTA（作者自報）；位姿推論 28 FPS | [GitHub](https://github.com/jrryzh/F2G-Pose) | NeurIPS 2026 |
 
