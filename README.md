@@ -43,7 +43,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 - **期刊**：Science Robotics、T-RO、IJRR、RA-L、T-ASE、JFR、TPAMI、IJCV
 - **會議**（接收論文公布時）：RSS、CoRL、ICRA、IROS、CVPR、ICCV、ECCV、3DV、SIGGRAPH、WACV、NeurIPS、ICLR、ICML；EMNLP、ACL（只看 VLN）
 
-最後更新：2026-12-24
+最後更新：2026-12-28
 
 ## 目錄
 
@@ -440,6 +440,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [AMPS](https://arxiv.org/abs/2612.40857) · [專案頁](https://humansensinglab.github.io/amps/) | 未確認 | 不再全場景只用單一種 splatting 圖元：訓練中依局部幾何與外觀（高光、深度、可見度、邊緣）在高斯、Beta、三角形圖元間自適應重新分配，單次 rasterization 渲染所有圖元 | 室內外場景上持平或優於現有方法（作者自報） | 未公開 | 3DV 2027 |
 | 2026-12 | [DMap](https://arxiv.org/abs/2612.35478) | 未確認 | 從凍結的多視角基礎模型潛在特徵取得稠密對應，並以規則 2D 像素網格上的視角圖做高效稠密 bundle adjustment，補回直接回歸丟失的次像素幾何約束 | | 未公開 | ICLR 2027 |
 | 2026-12 | [SensitiveSplat](https://arxiv.org/abs/2612.21270) · [專案頁](https://badrinaths.github.io/SensitiveSplat/) | 未確認 | feed-forward 3DGS 的高斯數隨輸入視角數增加而冗餘：以渲染敏感度分數挑出低貢獻高斯做剪枝，加自蒸餾保持品質，不需逐場景優化即可連續調整圖元預算 | 多資料集與剪枝比例下 PSNR 最多高出前作 3 dB，渲染快 2.4 倍（作者自報） | 未公開 | AAAI 2027 |
 | 2026-11 | [WildAnySplat](https://arxiv.org/abs/2611.31023) · [專案頁](https://wildanysplat.github.io/) | Huawei Noah's Ark Lab | 師生框架：教師看乾淨影像、學生看含遮擋物與光照變化的野外影像，學出一致的 feed-forward 3DGS 表示 | | 未公開 | SIGGRAPH Asia 2026 |
@@ -600,6 +601,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [Group-Splat](https://arxiv.org/abs/2612.41358) | 未確認 | 3DGS 實例分割：多視角 2D pseudo-label 的實例 ID 互相矛盾時，高斯特徵難收斂；改以沿射線一致的量化高斯特徵，緩解 α-blending 下同一像素混合多個實例的問題 | | 未公開 | AAAI 2027 |
 | 2026-12 | [Splat in Place (SIP)](https://arxiv.org/abs/2612.32879) | 未確認 | 點雲分割導向的 3DGS 重建：每點初始化一個高斯並保留身分，重建時就建立點與高斯對應，再用高斯支撐範圍做鄰域聚合 | | 未公開 | ICLR 2027 |
 | 2026-12 | [AMGF3D](https://arxiv.org/abs/2612.32854) | 未確認 | 室內 RGB-D 3D 偵測的選擇式融合：依局部 3D 脈絡逐體素加權多尺度影像特徵，並以門控調節投影影像證據，降低深度不連續與對齊誤差的影響 | | 未公開 | BMVC 2026 |
 | 2026-12 | [CrossSeg3D](https://arxiv.org/abs/2612.10305) · [專案頁](https://enzezhu2001.github.io/CrossSeg3D) | 未確認 | 跨機體的線上 3D 實例分割：把實例演化寫成非線性時空狀態估計，處理不同感測器造成的尺度差異與物件移動造成的記憶錯位，室內外通用 | | 未公開 | AAAI 2027 |
@@ -779,6 +781,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [RISE](https://arxiv.org/abs/2612.38588) · [專案頁](https://katted8.github.io/RISE/) | 未確認 | 提出單張影像重建可互動 3D 場景的任務：統一物件的部件級關節結構與整體場景佈局，由真實觀測直接產生可模擬的環境 | | 未公開 | SIGGRAPH Asia 2026 |
 | 2026-11 | [VisionSIM](https://arxiv.org/abs/2611.08368) | UW–Madison / Portland State / CMU | 模擬感測器的原始物理量測過程，重現 LiDAR pileup、iToF 相位纏繞、事件相機不應期、熱像儀歷史相依等失效模式 | 釋出含同步原始量測與標註的大型室內資料集 | [GitHub](https://github.com/wision-lab/visionsim) | CoRL 2026 |
 | 2026-11 | [RoboSnap](https://arxiv.org/abs/2607.06699) · [專案頁](https://robosnap.github.io) | Shanghai AI Lab / Tsinghua / Zhejiang Univ. / SJTU | 單張 RGB 轉可模擬場景：互動區前景做碰撞感知資產，背景用 3DGS 保留新視角外觀 | DROID 場景軌跡重播可靠；新資料集 DROID-Sim（564 場景）；模擬與實機評估結果相關 | [GitHub](https://github.com/robosnap/robosnap) | CoRL 2026 |
 | 2026-11 | [NavVerse](https://arxiv.org/abs/2607.19695) | Univ. of Michigan / Tsinghua | 室內走到室外的連續導航 benchmark，透過可執行的機器人介面評估成功率、效率與安全 | 200 個場景、10,000 episodes；零樣本下 VLA 成功率最高、模組化方法最安全 | [GitHub](https://github.com/UMich-CURLY/NavVerse-Benchmark) | CoRL 2026 |
