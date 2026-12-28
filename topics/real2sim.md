@@ -12,6 +12,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [RISE](https://arxiv.org/abs/2612.38588) · [專案頁](https://katted8.github.io/RISE/) | 未確認 | 提出單張影像重建可互動 3D 場景的任務：統一物件的部件級關節結構與整體場景佈局，由真實觀測直接產生可模擬的環境 | | 未公開 | SIGGRAPH Asia 2026 |
 | 2026-11 | [VisionSIM](https://arxiv.org/abs/2611.08368) | UW–Madison / Portland State / CMU | 模擬感測器的原始物理量測過程，重現 LiDAR pileup、iToF 相位纏繞、事件相機不應期、熱像儀歷史相依等失效模式 | 釋出含同步原始量測與標註的大型室內資料集 | [GitHub](https://github.com/wision-lab/visionsim) | CoRL 2026 |
 | 2026-11 | [RoboSnap](https://arxiv.org/abs/2607.06699) · [專案頁](https://robosnap.github.io) | Shanghai AI Lab / Tsinghua / Zhejiang Univ. / SJTU | 單張 RGB 轉可模擬場景：互動區前景做碰撞感知資產，背景用 3DGS 保留新視角外觀 | DROID 場景軌跡重播可靠；新資料集 DROID-Sim（564 場景）；模擬與實機評估結果相關 | [GitHub](https://github.com/robosnap/robosnap) | CoRL 2026 |
 | 2026-11 | [NavVerse](https://arxiv.org/abs/2607.19695) | Univ. of Michigan / Tsinghua | 室內走到室外的連續導航 benchmark，透過可執行的機器人介面評估成功率、效率與安全 | 200 個場景、10,000 episodes；零樣本下 VLA 成功率最高、模組化方法最安全 | [GitHub](https://github.com/UMich-CURLY/NavVerse-Benchmark) | CoRL 2026 |

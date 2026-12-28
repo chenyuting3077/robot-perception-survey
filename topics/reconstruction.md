@@ -11,6 +11,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [AMPS](https://arxiv.org/abs/2612.40857) · [專案頁](https://humansensinglab.github.io/amps/) | 未確認 | 不再全場景只用單一種 splatting 圖元：訓練中依局部幾何與外觀（高光、深度、可見度、邊緣）在高斯、Beta、三角形圖元間自適應重新分配，單次 rasterization 渲染所有圖元 | 室內外場景上持平或優於現有方法（作者自報） | 未公開 | 3DV 2027 |
 | 2026-12 | [DMap](https://arxiv.org/abs/2612.35478) | 未確認 | 從凍結的多視角基礎模型潛在特徵取得稠密對應，並以規則 2D 像素網格上的視角圖做高效稠密 bundle adjustment，補回直接回歸丟失的次像素幾何約束 | | 未公開 | ICLR 2027 |
 | 2026-12 | [SensitiveSplat](https://arxiv.org/abs/2612.21270) · [專案頁](https://badrinaths.github.io/SensitiveSplat/) | 未確認 | feed-forward 3DGS 的高斯數隨輸入視角數增加而冗餘：以渲染敏感度分數挑出低貢獻高斯做剪枝，加自蒸餾保持品質，不需逐場景優化即可連續調整圖元預算 | 多資料集與剪枝比例下 PSNR 最多高出前作 3 dB，渲染快 2.4 倍（作者自報） | 未公開 | AAAI 2027 |
 | 2026-11 | [WildAnySplat](https://arxiv.org/abs/2611.31023) · [專案頁](https://wildanysplat.github.io/) | Huawei Noah's Ark Lab | 師生框架：教師看乾淨影像、學生看含遮擋物與光照變化的野外影像，學出一致的 feed-forward 3DGS 表示 | | 未公開 | SIGGRAPH Asia 2026 |
