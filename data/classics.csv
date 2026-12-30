@@ -378,6 +378,7 @@ quadruped,2203.15103,AMP for Locomotion,UC Berkeley / Google,IROS 2022,,,,獲獎
 spatial,2312.08168,Chat-Scene,Zhejiang / Shanghai AI Lab / ByteDance,NeurIPS 2024,ZzZZCHS/Chat-Scene,,,知名,,給場景中每個物件一個識別碼 token，讓 LLM 用識別碼指涉物件做 grounding 與問答,
 vln,2606.18112,Qwen-RobotNav,Qwen（Alibaba）,arXiv,QwenLM/Qwen-RobotNav,,,,,同一模型支援 2B 到 8B 規模，多任務聯合訓練出可跨任務轉移的空間規劃能力；可零微調轉移到實體機器人,
 vln,2605.30280,Qwen-VLA,Qwen（Alibaba）,arXiv,,,,,,單一 VLA 同時涵蓋操作與導航；R2R OSR 69.0%、RxR SR 59.6%,
+vln,2612.39195,OpenXNav,SJTU / Zhuoyu Technology,arXiv,ZYT-AIM/OpenXNav,https://zyt-aim.github.io/OpenXNav/,,推薦,,基礎模型以全景歷史加位姿為脈絡、自行查數位地圖並用像素目標驅動輪足機器人，不預設任務分類；16 次實地共 5.27 km 室內外導航,
 spatial,2602.14979,RynnBrain,Alibaba DAMO,arXiv,alibaba-damo-academy/RynnBrain,https://alibaba-damo-academy.github.io/RynnBrain.github.io/,,,,開源的具身基礎模型，著重物理情境下的推理與規劃，可再訓練成不同機器人任務的骨幹,
 reconstruction,2603.03269,LoGeR,Google DeepMind / UC Berkeley,arXiv,Junyi42/LoGeR,https://loger-project.github.io/,,,,混合記憶架構，訓練只用 128 幀，推論可到上萬幀；KITTI ATE 降超過 74%,feed-forward 重建
 reconstruction,2601.02281,InfiniteVGGT,SJTU,arXiv,AutoLab-SAI-SJTU/InfiniteVGGT,,,,,讓 VGGT 類模型處理無限長串流，並提出約 1 萬幀的 Long3D benchmark,feed-forward 重建
@@ -396,3 +397,4 @@ mobile-manip,2602.16356,MoMa-SG,Freiburg / ETH / Bonn,CoRL 2026,robot-learning-f
 mobile-manip,2512.16909,MomaGraph,UC Berkeley / Maryland / Toronto,ICLR 2026,HybridRobotics/MomaGraph,https://HybridRobotics.github.io/MomaGraph/,,獲獎,oral,把空間、功能關係與零件層統一進依任務生成的場景圖；benchmark 準確率 71.6%，實機多步任務整體 70%,
 real2sim,2611.31098,Real2Worlds2Real,UC Berkeley / NVIDIA / UIUC / CMU,arXiv,real2worlds2real/real2worlds2real,https://real2worlds2real.github.io,,推薦,,agent 呼叫工具建構數位分身並擴成多樣的數位表親，再接著做資料生成與策略訓練，並把驗證過的流程蒸餾成可重用技能,
 real2sim,,Moonlake,Moonlake AI,moonlakeai.com,MoonlakeAI/sim-env-builder,,https://moonlakeai.com/,推薦,,機器人策略的模擬環境平台：生成 sim-ready 資產與物理分身，做 sim-real 對照評估與 RL 訓練；部落格含 world model 模擬器與模擬環境分級,
+real2sim,2611.40556,DriveRender,HKUST / DeepRoute.ai,arXiv,XUjiayi777/DriveRender,https://xujiayi777.github.io/DriveRender/,,推薦,,點雲投影當幾何條件約束蒸餾後的影片擴散渲染器，1–4 步去噪即可生成長時序一致的駕駛新軌跡視角,
