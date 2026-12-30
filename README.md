@@ -125,6 +125,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 新興 | 推薦 | 2026 | [Uncertainty-Aware Gaussian Map](https://arxiv.org/abs/2605.26503) | Zhejiang / Huawei | 語意高斯地圖顯式建模幾何、語意、外觀不確定性 | arXiv | 6 | [10](https://github.com/Gaozzzz/Uncertainty-Aware-VLN) |
 | 新興 | 獲獎 | 2026 | [SoftNav](https://arxiv.org/abs/2607.14586) | Shandong / Zhejiang | 3D 場景改以 embedding token 直接注入 VLM，取代轉成文字描述 | IROS 2026<br>入圍 Best Paper on Cognitive Robotics | 1 | 未公開 |
 | 新興 | 推薦 | 2026 | [NavOne](https://arxiv.org/abs/2605.06317) | SCUT | 在預建俯視地圖上一步預測整條全域路徑 | arXiv | 0 | 未公開 |
+| 新興 | 推薦 | 2026 | [OpenXNav](https://arxiv.org/abs/2612.39195) · [專案頁](https://zyt-aim.github.io/OpenXNav/) | SJTU / Zhuoyu Technology | 基礎模型以全景歷史加位姿為脈絡、自行查數位地圖並用像素目標驅動輪足機器人，不預設任務分類；16 次實地共 5.27 km 室內外導航 | arXiv | 0 | [0](https://github.com/ZYT-AIM/OpenXNav) |
 
 ### 最新論文
 
@@ -777,6 +778,7 @@ AMR、四足、輪足機器人的導航、視覺、3D 感知、SLAM、Real2Sim�
 | 主流 | 引用、推薦 | 2025 | [GaussGym](https://arxiv.org/abs/2510.15352) · [專案頁](https://escontrela.me/gauss_gym/) | UC Berkeley / ETH / Amazon FAR | 3DGS 嵌入 IsaacGym 向量化渲染，從像素學運動 | arXiv | 38 | 未公開 |
 | 新興 | 推薦 | 2026 | [GATOR](https://arxiv.org/abs/2610.11215) · [專案頁](https://research.nvidia.com/labs/lpr/gator/) | NVIDIA / Simon Fraser | 從雜亂場景的隨手拍照片生成完整物件與場景相對位姿，再由 agent 在 Blender 編輯網格、只保留與原圖相符的修改，免重訓生成器 | NVIDIA Research、arXiv | 1 | 未公開 |
 | 新興 | 推薦 | 2026 | [Real2Worlds2Real](https://arxiv.org/abs/2611.31098) · [專案頁](https://real2worlds2real.github.io) | UC Berkeley / NVIDIA / UIUC / CMU | agent 呼叫工具建構數位分身並擴成多樣的數位表親，再接著做資料生成與策略訓練，並把驗證過的流程蒸餾成可重用技能 | arXiv | 0 | [0](https://github.com/real2worlds2real/real2worlds2real) |
+| 新興 | 推薦 | 2026 | [DriveRender](https://arxiv.org/abs/2611.40556) · [專案頁](https://xujiayi777.github.io/DriveRender/) | HKUST / DeepRoute.ai | 點雲投影當幾何條件約束蒸餾後的影片擴散渲染器，1–4 步去噪即可生成長時序一致的駕駛新軌跡視角 | arXiv | 0 | [0](https://github.com/XUjiayi777/DriveRender) |
 
 ### 最新論文
 
