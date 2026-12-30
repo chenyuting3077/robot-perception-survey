@@ -249,6 +249,7 @@ quadruped,DOI:10.1126/scirobotics.ade2256,Locomotion on Deformable Terrain,KAIST
 quadruped,2505.20829,Unified Force-Position Policy,BUPT / BIGAI,CoRL 2025,,https://unified-force.github.io/,,獲獎,得獎：Best Paper,不靠力感測器，單一策略同時建模接觸力與位置控制，用於四足帶手臂的接觸型移動操作,
 quadruped,2509.23745,LocoFormer,Skild AI,CoRL 2025,,,,獲獎,入圍：Best Paper,在程序生成的大量機體上做長上下文 RL，測試時靠歷史自行適應未見過的腿式與輪式機體,
 quadruped,2609.29092,DAWN,KOREATECH,IROS 2026,,https://dawn-parkour.github.io/,,獲獎,入圍：Best Paper,在 world model 裡學習去除深度雜訊，跑酷策略不需手調深度濾波器,
+quadruped,2612.23596,SuperVisualMimic,Yale / MIT / UCSD,arXiv,SuperVisualMimic/SuperVisualMimic,https://supervisualmimic.github.io/,,推薦,,在地形感知的可微分 world model 裡，特權動作追蹤器與深度影像策略共用馬達解碼器單階段聯合訓練；單 GPU 7 小時學會 16 種跑酷障礙，2 GPU 小時勝過訓練 41 小時的 PHP，G1 實機,
 local-nav,2409.15634,NavRL,CMU,RA-L 2025,Zhefan-Xu/NavRL,,,推薦,,PPO + 安全護盾的動態環境導航（原為無人機，方法可用於地面）,
 local-nav,2503.01474,Arm-Pushing Interactive Navigation,HKUST(GZ) / HKUST,IROS 2025,,,,獲獎,入圍：Award Finalist,腿式機械臂學習用手臂推開障礙物，在窄空間開出較短路徑,
 local-nav,2002.05700,BADGR,UC Berkeley,RA-L 2021,,https://sites.google.com/view/badgr,,獲獎,入圍：ICRA 2021 Best Paper in Service Robotics,從實機自動收集的經驗自監督學習導航，不靠幾何地圖，能學出高草可通行等語意,
