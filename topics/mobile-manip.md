@@ -11,6 +11,7 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [StandReady](https://arxiv.org/abs/2612.44096) | 未確認 | 最後一公尺移動操作：從單張第一人稱影像與任務指令預測「適合操作的站位」affordance，並用參考末端軌跡的軌跡級獎勵評估候選站位來修正監督 | RoboCasa 上選出更多可操作的終點位姿、下游操作成功率提升 | 未公開 | ICLR 2027 |
 | 2026-10 | [FOUND-IT++](https://arxiv.org/abs/2610.23622) | MIT SPARK / Samsung Research America | 基礎模型驅動的階層場景圖在 Jetson Thor 上機，只用單目未校正 RGB（VGGT-Ω 建圖、SAM 3 分割）跑完找物、抓取與歸位 | 10 次任務：導航到物件 100%（76/76）、抓取 50%（9/18）、放置 94%（17/18）；抓取失敗歸因於缺主動深度回饋與策略過於簡單 | [GitHub](https://github.com/MIT-SPARK/FOUND-IT) | arXiv |
 | 2026-09 | [REAL](https://arxiv.org/abs/2607.13653) | SJTU / Shanghai AI Lab 等 | 移除模擬器的 oracle 感知 API、只留實體可得的場景先驗，加上模擬使用者，訓練會探索與追問的移動操作 agent | 實機 60 episodes 端到端 78.3%；REAL-Bench 互動任務 56.9% | [GitHub](https://github.com/InternRobotics/REAL) | ECCV 2026 |
 | 2026-07 | [HoMMI](https://arxiv.org/abs/2603.03243) · [專案頁](https://hommi-robot.github.io) | Stanford / Toyota Research Institute | 頭部與腕部相機合用，加主動頸部補視野，從人類示範學全身移動操作；消融實驗量化單一視角的損失 | 實機 Delivery：完整 85%、只用腕部 15%、只用頭部 5%；Laundry 90%；Tablescape 80% | [GitHub](https://github.com/xxm19/hommi) | RSS 2026 |

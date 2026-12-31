@@ -12,6 +12,8 @@
 
 | 日期 | 論文 | 機構 | 重點 | 數據 | 程式碼 | 來源 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12 | [Khronos-2](https://arxiv.org/abs/2612.41628) | 未確認 | 時空度量-語意 SLAM 的終身版：把機器人位姿從形變圖近似邊緣化，使地圖大小只隨場景範圍、不隨運行時間成長，並在原地修正漂移、融合冗餘幾何 | 近一小時重訪下地圖縮小 84.9%，精度與未融合地圖相當 | 未公開 | arXiv |
+| 2026-12 | [PanoGS-SLAM](https://arxiv.org/abs/2612.43588) · [專案頁](https://willlan.github.io/PanoGS-SLAM/) | 未確認 | 全景影像串流的 3DGS SLAM：以球面束調整在視球面切空間最小化殘差，後端用全域 Sim(3) 因子圖註冊子地圖，抑制長序列的位姿與尺度漂移 | | 未公開 | AAAI 2027 |
 | 2026-12 | [ReCoLoc](https://arxiv.org/abs/2612.37525) · [專案頁](https://zizhuoli.github.io/ReCoLoc/) | 未確認 | 3DGS 視覺定位：高斯中心不等於實際觀測的場景點，改為把區域檢索與點座標預測分開，為高斯地標配上依查詢條件的座標函數，改善 PnP 位姿 | | [GitHub](https://github.com/ZizhuoLi/ReCoLoc) | ICLR 2027 |
 | 2026-12 | [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussians](https://arxiv.org/abs/2612.11255) · [專案頁](https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project) | 未確認 | 純 RGB 的 3DGS SLAM：以預訓練光流先驗補足深度資訊，並用逐像素平面高斯在有限記憶體下表示場景，改善室內外的渲染與位姿 | | 未公開 | AAAI 2027 |
 | 2026-12 | [FAST-LIVO-RS](https://arxiv.org/abs/2611.40722) | HKU MaRS / Spatial Robotics | 直接法 LiDAR-慣性-視覺里程計加入捲簾快門建模：依影像列時間修正幾何不一致，避免全域快門假設破壞光度優化與點雲上色 | | 未公開 | RA-L 2026 |
